@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>IsoCozy — Room 08 · Rome Dual Atelier</title>
+  <meta name="description" content="IsoCozy Room 08: A dark iridescent glassmorphic Roman interior sticker therapy atelier. Decorate freely or recreate Classical Roman Luxury and the Antique Collector's Salon." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07070D',
+            panel: '#0F101A',
+            panelSoft: '#161826',
+            panelHover: '#1F2235',
+            line: '#26293E',
+            prismCyan: '#22D3EE',
+            prismViolet: '#8B5CF6',
+            prismPink: '#EC4899',
+            prismCoral: '#FF7A45',
+            gold: '#F59E0B',
+            goldBright: '#FDE68A',
+            emerald: '#10B981',
+            ivory: '#F2F4FB',
+            muted: '#949AB0',
+            crimson: '#F43F5E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07070D;
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(139, 92, 246, 0.20), transparent 42%),
+        radial-gradient(circle at 12% 76%, rgba(34, 211, 238, 0.13), transparent 44%),
+        radial-gradient(circle at 92% 48%, rgba(236, 72, 153, 0.12), transparent 36%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      color: #F2F4FB;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Keep mobile brand title hidden on very narrow phones (< 420px) so row 1 stays spacious */
+    .nav-brand-text { display: none; }
+    @media (min-width: 420px) {
+      .nav-brand-text { display: block; }
+    }
+
+    .cozy-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .cozy-scroll::-webkit-scrollbar-track { background: transparent; }
+    .cozy-scroll::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+    .cozy-scroll::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.55); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Dark Iridescent Glass Card */
+    .glass-card {
+      background: rgba(15, 16, 26, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Iridescent Gradient Pill (Active Mode / Active Filter) */
+    .prism-active {
+      background: linear-gradient(95deg, #FF7A45 0%, #E05288 52%, #8B5CF6 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(224, 82, 136, 0.32);
+    }
+
+    /* Iridescent Gradient Ring Border (Logo, Poster Studio, Count Pill) */
+    .prism-ring {
+      position: relative;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.18), rgba(236, 72, 153, 0.14));
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.22);
+    }
+    .prism-ring::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, #22D3EE 0%, #8B5CF6 50%, #EC4899 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Holographic Orb Rings */
+    .holo-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(1px);
+    }
+
+    /* Sticker visual shadows */
+    .tray-img {
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.52));
+    }
+    .room-prop-img {
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.26));
+    }
+
+    /* Responsive 1:1 Stage Container: full width on mobile, viewport-fit on desktop */
+    #stage-container {
+      container-type: inline-size;
+    }
+    #stage-viewport {
+      touch-action: none;
+      aspect-ratio: 1 / 1;
+      width: min(100%, 560px);
+      height: auto;
+      max-width: 100%;
+    }
+    @media (min-width: 1024px) {
+      #stage-container {
+        container-type: size;
+      }
+      #stage-viewport {
+        width: min(100cqw, 100cqh, 680px);
+        height: min(100cqw, 100cqh, 680px);
+        max-height: 100%;
+      }
+    }
+
+    #room-stage {
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+    #room-stage.is-panning {
+      transition: none;
+    }
+    #stage-viewport.is-placing {
+      cursor: crosshair;
+    }
+
+    /* Placed sticker interactive states */
+    .placed-sticker {
+      position: absolute;
+      transform-origin: center center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: left 0.14s ease, top 0.14s ease;
+    }
+    .placed-sticker.is-dragging {
+      cursor: grabbing;
+      transition: none !important;
+      z-index: 900 !important;
+    }
+    .placed-sticker.is-dragging .sticker-visual {
+      transform: scale(1.07) translateY(-4px);
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.42));
+    }
+
+    .sticker-visual {
+      width: 100%;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+    }
+
+    @keyframes stickerBounce {
+      0% { transform: scale(1.1); }
+      55% { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+    .animate-bounce-drop .sticker-visual {
+      animation: stickerBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Iridescent cyan-violet selection ring */
+    .placed-sticker.is-selected::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px dashed #22D3EE;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.08);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.38);
+      pointer-events: none;
+    }
+    /* Locked layer state (click-through on stage unless selected via Layers) */
+    .placed-sticker.is-locked {
+      pointer-events: none;
+    }
+    .placed-sticker.is-locked.is-selected {
+      pointer-events: auto;
+      cursor: default;
+    }
+    .placed-sticker.is-locked.is-selected::after {
+      border-style: dotted;
+      border-color: rgba(139, 92, 246, 0.75);
+    }
+    .lock-pip {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #0F101A;
+      border: 1px solid #22D3EE;
+      color: #22D3EE;
+      font-size: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      z-index: 5;
+    }
+    .placed-sticker.is-locked.is-selected .lock-pip {
+      display: flex;
+    }
+
+    /* Guided Mode glowing target silhouettes */
+    @keyframes targetPulse {
+      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.78; transform: translate(-50%, -50%) scale(1.02); }
+    }
+    .guide-target {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: targetPulse 2.8s ease-in-out infinite;
+      transition: opacity 0.25s ease;
+    }
+    .guide-target img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(0) invert(1)
+        drop-shadow(0 0 8px rgba(34, 211, 238, 0.95))
+        drop-shadow(0 0 3px rgba(139, 92, 246, 0.9));
+      opacity: 0.72;
+    }
+    .guide-target.is-near img {
+      filter: brightness(0) invert(1)
+        drop-shadow(0 0 12px rgba(16, 185, 129, 1))
+        drop-shadow(0 0 5px rgba(52, 211, 153, 0.95));
+      opacity: 0.96;
+    }
+
+    /* Sparkle particles on snap / completion */
+    @keyframes sparklePop {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(90deg); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 950;
+      animation: sparklePop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating drag / click-place ghost */
+    #drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1.06);
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.58));
+      display: none;
+    }
+
+    /* Tray cards */
+    .tray-item {
+      touch-action: pan-x;
+      user-select: none;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.055), rgba(15, 16, 26, 0.65)), #151726;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (min-width: 1024px) {
+      .tray-item { touch-action: pan-y; }
+    }
+    .tray-item:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.18);
+    }
+    .tray-item:active { transform: scale(0.96); }
+    .tray-item.is-completed { opacity: 0.48; }
+    .tray-item.is-armed {
+      border-color: #22D3EE;
+      background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.20), rgba(21, 23, 38, 0.94));
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+     * AMBIENT WEATHER OVERLAYS (from Room 05: Sunshine, Raining, Thundering, Windy)
+     * ========================================================================= */
+    @keyframes sunShift {
+      0%, 100% { opacity: 0.58; transform: translate(0, 0) scale(1); }
+      50% { opacity: 0.82; transform: translate(2%, 1%) scale(1.04); }
+    }
+    .weather-sunbeam {
+      background: linear-gradient(125deg,
+        rgba(255, 232, 163, 0.42) 0%,
+        rgba(255, 224, 140, 0.18) 30%,
+        rgba(255, 240, 200, 0.0) 64%);
+      animation: sunShift 7s ease-in-out infinite;
+    }
+
+    @keyframes lightningFlash {
+      0%, 91%, 94%, 100% { opacity: 0; }
+      92% { opacity: 0.6; }
+      93% { opacity: 0.15; }
+      93.6% { opacity: 0.45; }
+    }
+    .weather-lightning {
+      background: rgba(240, 246, 255, 0.85);
+      opacity: 0;
+      animation: lightningFlash 6.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col font-sans selection:bg-prismViolet/35 overflow-x-hidden overflow-y-auto scroll-smooth relative">
+
+  <!-- Subtle Scale-Inspired Iridescent Glass Orbs -->
+  <div class="holo-orb -top-24 -right-24 w-80 h-80 border border-white/10 bg-gradient-to-tr from-prismPink/15 via-prismViolet/10 to-prismCyan/20 opacity-70"></div>
+  <div class="holo-orb top-1/3 -left-36 w-96 h-96 border border-white/5 bg-gradient-to-br from-prismCyan/12 via-prismViolet/8 to-transparent opacity-55"></div>
+
+  <!-- ================= FIRST-SCREEN WORKSPACE SHELL ================= -->
+  <div id="atelier-top" class="min-h-[100dvh] lg:min-h-screen lg:h-auto pt-[env(safe-area-inset-top)] flex flex-col shrink-0 relative z-10">
+
+  <!-- ================= DESKTOP RECOMMENDED BANNER (Mobile / Tablet only) ================= -->
+  <div id="desktop-banner" class="lg:hidden w-full px-2.5 pt-2 shrink-0 z-30">
+    <div class="max-w-7xl mx-auto rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border border-prismCyan/30 bg-gradient-to-r from-[#131628]/95 via-[#1A1530]/95 to-[#121C2A]/95 shadow-lg backdrop-blur-md">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-7 h-7 rounded-xl bg-prismCyan/15 border border-prismCyan/35 text-prismCyan flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </span>
+        <div class="min-w-0 leading-tight">
+          <p class="text-[11px] font-semibold text-white truncate">Best played on Desktop</p>
+          <p class="text-[10px] text-muted truncate">Larger screen for drag, angles &amp; layers</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-copy-desktop-link" type="button"
+          class="px-2.5 py-1 rounded-full bg-prismCyan/15 hover:bg-prismCyan/25 border border-prismCyan/40 text-prismCyan text-[10px] font-semibold whitespace-nowrap cursor-pointer transition">
+          Copy Link
+        </button>
+        <button id="btn-dismiss-desktop-banner" type="button" aria-label="Dismiss desktop recommendation" title="Dismiss"
+          class="w-6 h-6 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-muted hover:text-white flex items-center justify-center text-[11px] cursor-pointer transition">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP NAVIGATION BAR (Iridescent Glass) ================= -->
+  <header id="top-nav-header" class="w-full px-2.5 pt-2 pb-1 sm:px-5 lg:px-8 lg:pt-3 lg:pb-2 z-30 shrink-0">
+    <div class="max-w-7xl mx-auto glass-card rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+
+      <!-- Brand (Row 1 Left on Mobile/Tablet, Left on Desktop) -->
+      <a href="https://utalam.github.io/isocozy/" title="Back to IsoCozy Hub" class="order-1 flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl prism-ring flex items-center justify-center text-white font-display font-bold text-xs sm:text-sm group-hover:brightness-115 transition">
+          IC
+        </div>
+        <div class="nav-brand-text">
+          <h1 class="font-display font-bold text-sm sm:text-base xl:text-lg leading-tight text-white tracking-wide whitespace-nowrap">Rome Atelier</h1>
+          <p class="text-[10px] text-muted hidden xl:block tracking-wider uppercase whitespace-nowrap">Room 08 · Dual-Style Edition</p>
+        </div>
+      </a>
+
+      <!-- Mode Switcher (Full-width Row 2 on Mobile/Tablet, Centered on Desktop) -->
+      <nav aria-label="Game Mode" class="order-3 w-full lg:order-2 lg:w-auto flex items-center bg-obsidian/90 p-1 rounded-full border border-line gap-1 lg:gap-0.5">
+        <button id="mode-free" data-mode="free" type="button"
+          class="mode-btn flex-1 lg:flex-none text-center px-2 lg:px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold leading-none transition cursor-pointer whitespace-nowrap truncate">
+          Free Mix
+        </button>
+        <button id="mode-roman" data-mode="roman" type="button"
+          class="mode-btn flex-1 lg:flex-none text-center px-2 lg:px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold leading-none transition cursor-pointer whitespace-nowrap truncate">
+          Roman Luxury
+        </button>
+        <button id="mode-salon" data-mode="salon" type="button"
+          class="mode-btn flex-1 lg:flex-none text-center px-2 lg:px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold leading-none transition cursor-pointer whitespace-nowrap truncate">
+          Antique Salon
+        </button>
+      </nav>
+
+      <!-- Compact Actions (Row 1 Right on Mobile/Tablet, Right on Desktop) -->
+      <div class="order-2 lg:order-3 flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- Peek Guide Toggle -->
+        <button id="btn-peek" type="button" title="Peek Concept Layout Guide" aria-label="Peek Guide"
+          class="w-8 h-8 md:w-auto md:h-auto md:px-2.5 xl:px-3 md:py-1.5 flex items-center justify-center gap-1.5 rounded-full bg-panelSoft hover:bg-panelHover text-ivory text-[11px] xl:text-xs font-semibold transition cursor-pointer border border-line hover:border-prismCyan/50 shrink-0">
+          <svg class="w-3.5 h-3.5 text-prismCyan shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="hidden md:inline whitespace-nowrap">Peek Guide</span>
+        </button>
+
+        <!-- Layers & Locks Toggle -->
+        <button id="btn-layers" type="button" title="Layers & Locks" aria-label="Layers and Locks"
+          class="w-8 h-8 md:w-auto md:h-auto md:px-2.5 xl:px-3 md:py-1.5 flex items-center justify-center gap-1.5 rounded-full bg-panelSoft hover:bg-panelHover text-ivory text-[11px] xl:text-xs font-semibold transition cursor-pointer border border-line hover:border-prismViolet/50 shrink-0">
+          <svg class="w-3.5 h-3.5 text-prismViolet shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span class="hidden md:inline whitespace-nowrap">Layers</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" type="button" title="Toggle Sound & Weather Audio" aria-label="Toggle Sound"
+          class="w-8 h-8 flex items-center justify-center rounded-full bg-panelSoft hover:bg-panelHover text-ivory transition cursor-pointer border border-line shrink-0">
+          <span id="sound-on-icon">
+            <svg class="w-3.5 h-3.5 text-prismCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </span>
+          <span id="sound-off-icon" class="hidden">
+            <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Reset -->
+        <button id="btn-reset" type="button" title="Reset Room" aria-label="Reset Room"
+          class="w-8 h-8 flex items-center justify-center rounded-full bg-panelSoft hover:bg-crimson/20 text-ivory hover:text-crimson transition cursor-pointer border border-line shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+
+        <!-- Poster Studio Button -->
+        <button id="btn-download" type="button" title="Create & Save Weather Poster" aria-label="Poster Studio"
+          class="w-8 h-8 sm:w-auto sm:h-auto sm:px-3 xl:px-3.5 sm:py-1.5 inline-flex items-center justify-center gap-1.5 rounded-full prism-ring hover:brightness-115 text-white text-[11px] xl:text-xs font-semibold transition cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5 text-prismCyan shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+            <rect x="6.5" y="6.5" width="11" height="8" rx="1"></rect>
+            <line x1="7" y1="17.5" x2="17" y2="17.5"></line>
+          </svg>
+          <span class="hidden sm:inline whitespace-nowrap">Poster Studio</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE (Mobile 3-zone / Desktop 2-col) ================= -->
+  <main class="flex-1 lg:min-h-0 w-full max-w-7xl mx-auto px-2.5 pb-2.5 pt-1 sm:px-5 lg:px-8 lg:pb-6 flex flex-col lg:flex-row gap-2.5 lg:gap-5 items-stretch">
+
+    <!-- ROOM STAGE SECTION -->
+    <section class="lg:flex-1 lg:min-h-0 glass-card rounded-2xl sm:rounded-3xl p-2 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden">
+
+      <!-- Compact Status + Weather Selector Bar -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-1.5 mb-2 px-0.5 z-20 shrink-0">
+        <!-- Status Badge -->
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="progress-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-panelSoft/90 border border-line text-[11px] font-semibold text-ivory/90 shadow-sm whitespace-nowrap">
+            <span id="progress-dot" class="w-2 h-2 rounded-full bg-prismCyan shrink-0"></span>
+            <span id="progress-text">Free Mix: 0 props</span>
+          </span>
+        </div>
+
+        <!-- Ambient Weather Selector (from Room 05) -->
+        <div id="weather-bar" class="flex items-center gap-1 bg-obsidian/85 p-0.5 rounded-full border border-line overflow-x-auto no-scrollbar max-w-full">
+          <button data-weather="sunshine" type="button" title="Sunshine"
+            class="weather-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span>☀️</span><span class="hidden sm:inline">Sunshine</span>
+          </button>
+          <button data-weather="raining" type="button" title="Raining"
+            class="weather-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span>🌧️</span><span class="hidden sm:inline">Raining</span>
+          </button>
+          <button data-weather="thundering" type="button" title="Thundering"
+            class="weather-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span>⛈️</span><span class="hidden sm:inline">Thundering</span>
+          </button>
+          <button data-weather="windy" type="button" title="Windy"
+            class="weather-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span>🍃</span><span class="hidden sm:inline">Windy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1:1 Zoomable Room Viewport -->
+      <div id="stage-container" class="w-full lg:flex-1 lg:min-h-0 flex items-center justify-center relative">
+        <div id="stage-viewport" class="relative rounded-2xl overflow-hidden bg-[#D9D8D4] border border-white/10 shadow-2xl select-none">
+
+          <!-- Click-to-Place Active Banner -->
+          <div id="place-mode-banner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/92 border border-prismCyan/50 text-white text-[11px] sm:text-xs font-medium shadow-xl whitespace-nowrap">
+            <span>Tap in room to place <strong id="place-mode-name" class="text-prismCyan"></strong></span>
+            <button id="btn-cancel-place" type="button" class="ml-1 w-4 h-4 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[10px] cursor-pointer" title="Cancel">✕</button>
+          </div>
+
+          <!-- Zoomable & Pannable Stage (100% - 300%) -->
+          <div id="room-stage" class="relative w-full h-full">
+            <!-- Empty Roman Room Background -->
+            <img id="room-bg-img" src="" alt="Empty Roman Interior Diorama Background"
+              class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" />
+
+            <!-- Fallback notice if background image path is missing locally -->
+            <div id="bg-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-panel/95 text-muted border-2 border-dashed border-gold/40 m-2 rounded-2xl">
+              <svg class="w-9 h-9 text-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <p class="font-display font-bold text-sm text-ivory mb-1">Room Background Not Found</p>
+              <p class="text-xs max-w-sm">Place <code id="bg-fallback-name" class="font-semibold text-white bg-panelSoft px-1.5 py-0.5 rounded"></code> in the same folder or update <code class="font-semibold">ROOM_CONFIG.emptyRoom</code>.</p>
+            </div>
+
+            <!-- Guided Mode Glowing Silhouettes Layer -->
+            <div id="guide-layer" class="absolute inset-0 pointer-events-none z-10"></div>
+
+            <!-- Placed Stickers Layer -->
+            <div id="stickers-layer" class="absolute inset-0 overflow-hidden z-20"></div>
+
+            <!-- Ambient Weather Visual Layers (from Room 05) -->
+            <div id="weather-tint" class="absolute inset-0 pointer-events-none z-30 transition-colors duration-700"></div>
+            <div id="weather-sunbeam" class="absolute inset-0 pointer-events-none z-30 weather-sunbeam hidden"></div>
+            <div id="weather-lightning" class="absolute inset-0 pointer-events-none z-30 weather-lightning hidden"></div>
+            <canvas id="weather-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+            <!-- Peek Guide Overlay -->
+            <div id="peek-overlay" class="hidden absolute inset-0 z-40 bg-obsidian/15 pointer-events-none transition-opacity duration-300">
+              <img id="peek-img" src="" alt="Concept Art Layout Guide"
+                class="w-full h-full object-cover opacity-55" />
+            </div>
+          </div>
+
+          <!-- Peek Guide Controls Pill (stays unzoomed at top when peeking) -->
+          <div id="peek-banner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/90 border border-prismViolet/50 text-white text-[11px] font-medium shadow-lg whitespace-nowrap">
+            <span id="peek-label" class="text-prismCyan font-semibold">Roman Luxury Guide</span>
+            <button id="btn-peek-switch" type="button" class="hidden px-2 py-0.5 rounded-full bg-panelSoft hover:bg-panelHover border border-line text-[10px] text-ivory cursor-pointer transition">
+              Switch Style
+            </button>
+            <button id="btn-peek-close" type="button" class="w-4 h-4 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[10px] cursor-pointer" title="Hide Guide">✕</button>
+          </div>
+
+          <!-- Floating Zoom Controls (100% - 300%, Room 01 Clean Pill) -->
+          <div id="zoom-controls" class="absolute bottom-2.5 right-2.5 z-40 flex items-center gap-0.5 bg-obsidian/85 backdrop-blur-md border border-white/15 rounded-full p-0.5 shadow-lg">
+            <button id="btn-zoom-out" type="button" title="Zoom Out" aria-label="Zoom Out"
+              class="w-7 h-7 rounded-full hover:bg-panelHover text-ivory flex items-center justify-center transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button id="btn-zoom-reset" type="button" title="Reset Zoom" aria-label="Reset Zoom"
+              class="px-1.5 h-7 rounded-full hover:bg-panelHover text-[11px] font-semibold text-ivory tabular-nums cursor-pointer">
+              100%
+            </button>
+            <button id="btn-zoom-in" type="button" title="Zoom In" aria-label="Zoom In"
+              class="w-7 h-7 rounded-full hover:bg-panelHover text-ivory flex items-center justify-center transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING SELECTION TOOLBAR (Hidden until a prop is selected — exact Room 01 UX) -->
+      <div id="selection-toolbar"
+        class="hidden mt-2 z-30 glass-card rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col items-center gap-1.5 shadow-xl border-white/12 w-full max-w-full shrink-0">
+
+        <!-- Row 1: Primary quick actions -->
+        <div class="w-full flex items-center justify-start sm:justify-center gap-1 overflow-x-auto no-scrollbar">
+          <button data-action="scale-down" type="button" title="Smaller" class="p-2 sm:p-1.5 rounded-xl hover:bg-panelHover text-ivory transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span id="scale-badge" class="text-[11px] font-semibold text-prismCyan w-9 text-center tabular-nums shrink-0">100%</span>
+          <button data-action="scale-up" type="button" title="Larger" class="p-2 sm:p-1.5 rounded-xl hover:bg-panelHover text-ivory transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+
+          <div class="w-px h-4 bg-line mx-0.5 shrink-0"></div>
+
+          <button data-action="flip" type="button" title="Flip Horizontal" class="px-2 py-1.5 rounded-xl hover:bg-panelHover text-ivory text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/>
+              <path d="M12 20v2M12 14v2M12 8v2M12 2v2"/>
+            </svg>
+            <span class="hidden sm:inline">Flip</span>
+          </button>
+
+          <button data-action="forward" type="button" title="Bring Forward" class="p-2 sm:p-1.5 rounded-xl hover:bg-panelHover text-ivory transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+          </button>
+          <button data-action="backward" type="button" title="Send Backward" class="p-2 sm:p-1.5 rounded-xl hover:bg-panelHover text-ivory transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="12" height="12" rx="2"/><path d="M16 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-2"/>
+            </svg>
+          </button>
+          <button data-action="duplicate" type="button" title="Duplicate" class="p-2 sm:p-1.5 rounded-xl hover:bg-panelHover text-ivory transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+
+          <button id="btn-lock-prop" data-action="lock" type="button" title="Lock / Unlock Layer (L)"
+            class="px-2 py-1.5 rounded-xl bg-panelSoft hover:bg-prismViolet/25 text-ivory text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer border border-line shrink-0">
+            <span id="lock-prop-icon">🔓</span>
+            <span id="lock-prop-label" class="hidden sm:inline">Lock</span>
+          </button>
+
+          <button id="btn-toggle-angle" type="button" title="Toggle Perspective & Angle Drawer"
+            class="px-2 py-1.5 rounded-xl bg-panelSoft hover:bg-prismViolet/25 text-ivory text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer border border-line shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            <span>Angle</span>
+          </button>
+
+          <button data-action="copy-config" type="button" title="Copy position & angle config"
+            class="px-2 py-1.5 rounded-xl bg-panelSoft hover:bg-emerald/20 text-ivory hover:text-emerald text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer border border-line shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span class="hidden sm:inline">Copy Config</span>
+          </button>
+
+          <button data-action="delete" type="button" title="Remove" class="p-2 sm:p-1.5 rounded-xl hover:bg-crimson/20 text-crimson transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Row 2: Collapsible Angle & Perspective Drawer -->
+        <div id="angle-drawer" class="hidden w-full border-t border-line pt-2 flex flex-wrap justify-center items-center gap-x-2.5 gap-y-1.5">
+          <!-- Quick Plane Presets -->
+          <div class="flex items-center gap-1 bg-obsidian/90 p-0.5 rounded-xl border border-line">
+            <button data-preset="normal" type="button" class="preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-muted hover:text-ivory">Normal</button>
+            <button data-preset="left-wall" type="button" class="preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-muted hover:text-ivory">Left Wall</button>
+            <button data-preset="right-wall" type="button" class="preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-muted hover:text-ivory">Right Wall</button>
+            <button data-preset="floor" type="button" class="preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-muted hover:text-ivory">Floor</button>
+          </div>
+
+          <!-- Fine-Tune Sliders -->
+          <div class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+              <span>Slant Y</span>
+              <input id="skewy-slider" type="range" min="-35" max="35" value="0" class="w-16 sm:w-20 accent-[#8B5CF6] cursor-pointer" />
+              <span id="skewy-badge" class="w-7 text-right text-ivory tabular-nums">0°</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+              <span>Slant X</span>
+              <input id="skewx-slider" type="range" min="-35" max="35" value="0" class="w-16 sm:w-20 accent-[#8B5CF6] cursor-pointer" />
+              <span id="skewx-badge" class="w-7 text-right text-ivory tabular-nums">0°</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+              <span>Tilt</span>
+              <input id="rotate-slider" type="range" min="-30" max="30" value="0" class="w-14 sm:w-16 accent-[#22D3EE] cursor-pointer" />
+              <span id="rotate-badge" class="w-7 text-right text-ivory tabular-nums">0°</span>
+            </label>
+            <button data-action="reset-angle" type="button" class="px-2 py-1 rounded-lg bg-panelSoft hover:bg-gold/20 text-[11px] font-semibold text-ivory hover:text-prismCyan transition cursor-pointer border border-line">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FURNITURE TRAY (Horizontal swipe strip on mobile, 2-col sidebar on desktop — exact Room 01 layout) -->
+    <aside class="w-full lg:w-72 xl:w-80 glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 flex flex-col shrink-0 lg:max-h-[calc(100vh-110px)]">
+      <div class="flex items-center justify-between mb-1.5 sm:mb-2.5 px-1">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-ivory leading-tight tracking-wide">Furniture Tray</h2>
+          <p class="text-[10px] sm:text-[11px] text-muted">Tap to place or drag into room</p>
+        </div>
+        <span id="sticker-count-badge" class="text-[11px] font-semibold px-2.5 py-0.5 sm:py-1 rounded-full prism-ring text-white">37</span>
+      </div>
+
+      <!-- Subtle Style Filter (Shown only in Free Mix so 37 props stay effortless to browse) -->
+      <div id="free-filter-bar" class="flex items-center gap-1 mb-2.5 p-1 rounded-full bg-obsidian/90 border border-line">
+        <button data-filter="all" type="button" class="filter-btn flex-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition cursor-pointer">All</button>
+        <button data-filter="roman" type="button" class="filter-btn flex-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition cursor-pointer">Roman</button>
+        <button data-filter="salon" type="button" class="filter-btn flex-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition cursor-pointer">Salon</button>
+      </div>
+
+      <div id="sticker-tray" class="cozy-scroll flex flex-nowrap overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto lg:grid lg:grid-cols-2 gap-2 sm:gap-2.5 pb-1 pr-1">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+  </main>
+  </div>
+
+  <!-- ================= CONCEPT ART INSPIRATION GALLERY ================= -->
+  <section id="concept-gallery" class="w-full max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 pt-6 pb-14 sm:pt-10 sm:pb-16 relative z-10">
+    <div class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10 border-white/10">
+
+      <!-- Section Header -->
+      <div class="max-w-2xl mx-auto text-center mb-7 sm:mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full prism-ring text-white text-[11px] font-semibold tracking-wider uppercase mb-3">
+          <span>✦</span>
+          <span>Design Inspiration</span>
+        </span>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ivory tracking-wide mb-2.5">
+          Two Visions — Or Create Your Own
+        </h2>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Every prop in this Roman hall was crafted to work in harmony. Follow either concept below in Guided Mode, or blend marble statues, velvet seating, and candlelight curios freely to invent a room that is completely yours.
+        </p>
+      </div>
+
+      <!-- Two Concept Art Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+
+        <!-- Concept 01: Roman Luxury -->
+        <article class="group rounded-2xl sm:rounded-3xl bg-panelSoft/80 border border-line hover:border-prismViolet/50 overflow-hidden flex flex-col transition duration-300 shadow-lg">
+          <button type="button" data-open-concept="roman"
+            class="relative aspect-square w-full overflow-hidden bg-obsidian text-left cursor-pointer focus:outline-none">
+            <img src="conceptart01.jpeg" alt="Concept Art 01 — Classical Roman Luxury" loading="lazy"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent opacity-60 group-hover:opacity-45 transition"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-prismCoral/50 text-[10px] sm:text-[11px] font-semibold text-prismCoral tracking-wide uppercase">
+              Concept 01
+            </span>
+            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-line text-[11px] font-medium text-ivory/90 group-hover:border-prismCyan/50 transition">
+              <svg class="w-3.5 h-3.5 text-prismCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>Zoom</span>
+            </span>
+          </button>
+
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white tracking-wide mb-1">
+                Classical Roman Luxury
+              </h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Bright travertine and marble niches, classical sculptures, tufted beige seating, fluted brass tables, terracotta amphorae, and a glowing bronze brazier.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-try-mode="roman"
+                class="flex-1 py-2.5 px-3.5 rounded-xl prism-active hover:brightness-110 border border-transparent text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Try Roman Luxury ↑
+              </button>
+              <button type="button" data-open-concept="roman"
+                class="py-2.5 px-3.5 rounded-xl bg-panel hover:bg-panelHover border border-line text-ivory/90 text-xs sm:text-sm font-medium transition cursor-pointer">
+                View Art
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 02: Antique Collector's Salon -->
+        <article class="group rounded-2xl sm:rounded-3xl bg-panelSoft/80 border border-line hover:border-prismCyan/50 overflow-hidden flex flex-col transition duration-300 shadow-lg">
+          <button type="button" data-open-concept="salon"
+            class="relative aspect-square w-full overflow-hidden bg-obsidian text-left cursor-pointer focus:outline-none">
+            <img src="conceptart02.jpeg" alt="Concept Art 02 — Antique Collector's Salon" loading="lazy"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent opacity-60 group-hover:opacity-45 transition"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-prismCyan/50 text-[10px] sm:text-[11px] font-semibold text-prismCyan tracking-wide uppercase">
+              Concept 02
+            </span>
+            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-line text-[11px] font-medium text-ivory/90 group-hover:border-prismCyan/50 transition">
+              <svg class="w-3.5 h-3.5 text-prismCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>Zoom</span>
+            </span>
+          </button>
+
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-ivory tracking-wide mb-1">
+                Antique Collector's Salon
+              </h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Rich emerald and burgundy velvet seating, a scholar's writing desk, grand baroque clock, knight armor, brass telescope, wooden harp, and warm candlelight.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-try-mode="salon"
+                class="flex-1 py-2.5 px-3.5 rounded-xl prism-ring hover:brightness-115 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Try Antique Salon ↑
+              </button>
+              <button type="button" data-open-concept="salon"
+                class="py-2.5 px-3.5 rounded-xl bg-panel hover:bg-panelHover border border-line text-ivory/90 text-xs sm:text-sm font-medium transition cursor-pointer">
+                View Art
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Create Your Own Callout -->
+      <div class="mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-prismCoral/12 via-prismViolet/12 to-prismCyan/12 border border-white/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="max-w-xl">
+          <h3 class="font-display font-bold text-base sm:text-lg text-white tracking-wide mb-1">
+            No Rules Required — Design Your Own Masterpiece
+          </h3>
+          <p class="text-xs sm:text-sm text-ivory/80 leading-relaxed">
+            Pair classical marble busts with an emerald velvet sofa, shift the weather from Sunshine to Raining, Thundering, or Windy, and export your creation as a custom gallery poster.
+          </p>
+        </div>
+        <button type="button" data-try-mode="free"
+          class="shrink-0 py-2.5 px-5 rounded-xl prism-active hover:brightness-110 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-md whitespace-nowrap">
+          Create in Free Mix ↑
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Drag / Click-Place Ghost -->
+  <div id="drag-ghost" class="w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-panel rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-white/15">
+      <h3 class="font-display font-bold text-lg text-white mb-1">Reset this Roman room?</h3>
+      <p class="text-sm text-muted mb-5">All placed props will return to the tray so you can start fresh.</p>
+      <div class="flex gap-2.5">
+        <button id="modal-cancel" type="button" class="flex-1 py-2.5 rounded-xl bg-panelSoft hover:bg-panelHover text-ivory text-sm font-medium transition cursor-pointer border border-line">Cancel</button>
+        <button id="modal-confirm" type="button" class="flex-1 py-2.5 rounded-xl bg-crimson/90 hover:bg-crimson text-white text-sm font-semibold transition cursor-pointer">Reset Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Layers & Locks Panel -->
+  <div id="layers-panel" class="hidden fixed top-28 sm:top-24 right-3 sm:right-6 z-40 w-[min(320px,calc(100vw-24px))] max-h-[68dvh] glass-card bg-panel/95 rounded-2xl border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+    <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-line">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-display font-bold text-white tracking-wide">Layers &amp; Locks</span>
+        <span id="layers-count-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-panelSoft text-muted border border-line">0</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-unlock-all" type="button" title="Unlock all placed layers"
+          class="px-2 py-1 rounded-lg bg-panelSoft hover:bg-gold/20 text-[10px] font-semibold text-ivory hover:text-white border border-line transition cursor-pointer">
+          Unlock All
+        </button>
+        <button id="btn-layers-close" type="button" aria-label="Close Layers"
+          class="w-6 h-6 rounded-full bg-panelSoft hover:bg-panelHover text-ivory text-xs flex items-center justify-center border border-line cursor-pointer">✕</button>
+      </div>
+    </div>
+    <div id="layers-list" class="cozy-scroll overflow-y-auto p-2 flex flex-col gap-1.5">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Poster Studio Preview & Save Modal (Add Text + Gallery Frame On/Off) -->
+  <div id="postcard-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-card bg-panel rounded-3xl max-w-lg w-full p-4 sm:p-5 text-center shadow-2xl border-white/15 flex flex-col gap-3 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base sm:text-lg text-white">Poster Studio</h3>
+        <button id="btn-postcard-close" type="button" class="w-8 h-8 rounded-full bg-panelSoft hover:bg-panelHover text-ivory flex items-center justify-center cursor-pointer transition border border-line" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Live Poster Preview -->
+      <div class="rounded-2xl overflow-hidden border border-line bg-obsidian shadow-inner flex items-center justify-center p-1.5">
+        <img id="postcard-preview-img" src="" alt="Generated Rome Atelier Poster" class="w-full h-auto max-h-[44dvh] object-contain block rounded-xl" />
+      </div>
+
+      <!-- Poster Controls: Add Text & Gallery Frame On/Off -->
+      <div class="bg-panelSoft/90 border border-line rounded-2xl p-3 flex flex-col gap-2.5 text-left">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold text-ivory">Gallery Frame</p>
+            <p class="text-[10px] text-muted">Dark obsidian matte, iridescent trim &amp; weather stamp</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <span id="frame-status-label" class="text-[11px] font-semibold text-white">ON</span>
+            <input id="poster-frame-toggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-obsidian border border-line rounded-full peer peer-checked:bg-prismViolet/45 peer-checked:border-prismCyan relative transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-3.5 after:h-3.5 after:rounded-full after:bg-muted peer-checked:after:bg-prismCyan peer-checked:after:translate-x-5 after:transition-transform"></div>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-line/70">
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Poster Title</span>
+            <input id="poster-title-input" type="text" maxlength="40" placeholder="e.g. Rome Atelier"
+              class="w-full px-2.5 py-1.5 rounded-xl bg-obsidian border border-line focus:border-prismCyan/60 focus:outline-none text-xs text-ivory placeholder:text-muted/60" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Subtitle / Note</span>
+            <input id="poster-subtitle-input" type="text" maxlength="64" placeholder="Add a quote, name, or date..."
+              class="w-full px-2.5 py-1.5 rounded-xl bg-obsidian border border-line focus:border-prismCyan/60 focus:outline-none text-xs text-ivory placeholder:text-muted/60" />
+          </label>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-muted">
+        On iPhone, tap <strong class="text-ivory">Save to Photos / Share</strong> or <strong class="text-ivory">long-press</strong> the image above.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button id="btn-postcard-share" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl prism-active hover:brightness-110 text-white text-sm font-bold transition cursor-pointer shadow-sm">
+          Save to Photos / Share
+        </button>
+        <button id="btn-postcard-download" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-panelSoft hover:bg-panelHover text-ivory text-sm font-semibold transition cursor-pointer border border-line">
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Concept Art Fullscreen Lightbox Modal -->
+  <div id="concept-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-panel rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border-white/15 flex flex-col gap-3 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-white">Concept Art</h3>
+        <button id="btn-lightbox-close" type="button" class="w-8 h-8 rounded-full bg-panelSoft hover:bg-panelHover text-ivory flex items-center justify-center cursor-pointer transition border border-line" aria-label="Close">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-line bg-obsidian">
+        <img id="lightbox-img" src="" alt="Concept Art Full View" class="w-full h-auto max-h-[65dvh] object-contain block mx-auto" />
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
+        <p id="lightbox-desc" class="text-xs text-muted text-center sm:text-left"></p>
+        <button id="btn-lightbox-try" type="button"
+          class="shrink-0 py-2 px-4 rounded-xl prism-active hover:brightness-110 text-white text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+          Try This Style ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-panel/95 border border-prismCyan/45 text-ivory px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-prismCyan"></span>
+      <span id="toast-message">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * EDIT ALL IMAGES HERE (ROOM BACKGROUNDS & 37 ROMAN ATELIER ASSETS)
+     * ========================================================================= */
+    const ROOM_CONFIG = {
+      emptyRoom: 'room-bg.jpeg',
+      concepts: {
+        roman: { title: 'Roman Luxury',  image: 'conceptart01.jpeg' },
+        salon: { title: 'Antique Salon', image: 'conceptart02.jpeg' }
+      }
+    };
+
+    const STICKERS = [
+      // --- Shared Props (3 PNGs, 4 placements) ---
+      { id: 'chandelier',     name: 'Crystal Chandelier',    src: '01-crystal-chandelier.png',    room: 'shared', defaultScale: 21.0, zIndex: 92,
+        slots: { roman: [{ x: 50.0, y: 29.8, w: 21.0, z: 92 }], salon: [{ x: 50.0, y: 29.8, w: 21.0, z: 92 }] } },
+      { id: 'sconce',         name: 'Wall Sconce',           src: '02-wall-sconce.png',           room: 'shared', defaultScale: 5.4,  zIndex: 20,
+        slots: { roman: [{ x: 15.6, y: 52.8, w: 5.4, z: 20 }, { x: 45.7, y: 52.5, w: 5.0, z: 20 }], salon: [{ x: 15.6, y: 52.8, w: 5.4, z: 20 }, { x: 45.7, y: 52.5, w: 5.0, z: 20 }] } },
+      { id: 'scrolls',        name: 'Parchment Scrolls',     src: '03-parchment-scrolls.png',     room: 'shared', defaultScale: 7.4,  zIndex: 74,
+        slots: { roman: [{ x: 58.6, y: 83.2, w: 7.4, z: 74 }], salon: [{ x: 58.6, y: 83.2, w: 7.4, z: 74 }] } },
+
+      // --- Roman Luxury Props (13 PNGs, 17 placements) ---
+      { id: 'roman-sofa',     name: 'Beige Tufted Sofa',     src: '04-roman-beige-sofa.png',      room: 'roman',  defaultScale: 22.0, zIndex: 49,
+        slots: { roman: [{ x: 59.0, y: 69.5, w: 22.0, z: 49 }] } },
+      { id: 'roman-chair-l',  name: 'Beige Armchair (L)',    src: '05-roman-armchair-left.png',   room: 'roman',  defaultScale: 12.6, zIndex: 52,
+        slots: { roman: [{ x: 40.3, y: 70.0, w: 12.6, z: 52 }] } },
+      { id: 'roman-chair-r',  name: 'Beige Armchair (R)',    src: '06-roman-armchair-right.png',  room: 'roman',  defaultScale: 14.5, zIndex: 64,
+        slots: { roman: [{ x: 64.0, y: 76.2, w: 14.5, z: 64 }] } },
+      { id: 'roman-table',    name: 'Marble Coffee Table',   src: '07-roman-coffee-table.png',    room: 'roman',  defaultScale: 16.0, zIndex: 58,
+        slots: { roman: [{ x: 50.2, y: 74.0, w: 16.0, z: 58 }] } },
+      { id: 'roman-side',     name: 'Fluted Side Table',     src: '08-roman-side-table.png',      room: 'roman',  defaultScale: 6.8,  zIndex: 48,
+        slots: { roman: [{ x: 33.1, y: 72.8, w: 6.8, z: 48 }, { x: 70.4, y: 73.6, w: 6.8, z: 48 }] } },
+      { id: 'roman-stool',    name: 'Brass X-Stool',         src: '09-roman-x-stool.png',         room: 'roman',  defaultScale: 8.4,  zIndex: 62,
+        slots: { roman: [{ x: 39.8, y: 76.4, w: 8.4, z: 62 }] } },
+      { id: 'statue-center',  name: 'Marble Statue',         src: '10-marble-statue-center.png',  room: 'roman',  defaultScale: 15.0, zIndex: 29,
+        slots: { roman: [{ x: 68.0, y: 56.8, w: 15.0, z: 29 }] } },
+      { id: 'bust-left',      name: 'Marble Bust (L)',       src: '11-marble-bust-left.png',      room: 'roman',  defaultScale: 9.0,  zIndex: 28,
+        slots: { roman: [{ x: 56.4, y: 57.5, w: 9.0, z: 28 }] } },
+      { id: 'bust-right',     name: 'Marble Bust (R)',       src: '12-marble-bust-right.png',     room: 'roman',  defaultScale: 9.2,  zIndex: 28,
+        slots: { roman: [{ x: 82.3, y: 59.5, w: 9.2, z: 28 }] } },
+      { id: 'topiary',        name: 'Topiary Tree',          src: '13-potted-topiary-tree.png',   room: 'roman',  defaultScale: 8.2,  zIndex: 35,
+        slots: { roman: [{ x: 15.8, y: 66.8, w: 8.4, z: 35 }, { x: 48.3, y: 62.2, w: 7.4, z: 30 }] } },
+      { id: 'amphora',        name: 'Terracotta Amphora',    src: '14-terracotta-amphora.png',    room: 'roman',  defaultScale: 6.2,  zIndex: 36,
+        slots: { roman: [{ x: 21.2, y: 68.5, w: 6.2, z: 36 }, { x: 45.6, y: 64.5, w: 5.5, z: 31 }, { x: 77.0, y: 68.8, w: 6.2, z: 37 }] } },
+      { id: 'oil-lamp',       name: 'Bronze Oil Lamp',       src: '15-bronze-oil-lamp.png',       room: 'roman',  defaultScale: 10.0, zIndex: 42,
+        slots: { roman: [{ x: 85.5, y: 65.5, w: 10.0, z: 42 }] } },
+      { id: 'brazier',        name: 'Fire Brazier',          src: '16-bronze-fire-brazier.png',   room: 'roman',  defaultScale: 9.6,  zIndex: 75,
+        slots: { roman: [{ x: 52.8, y: 82.8, w: 9.6, z: 75 }] } },
+
+      // --- Antique Collector's Salon Props (21 PNGs, 22 placements) ---
+      { id: 'emerald-sofa',   name: 'Emerald Velvet Sofa',   src: '18-emerald-velvet-sofa.png',   room: 'salon',  defaultScale: 22.0, zIndex: 49,
+        slots: { salon: [{ x: 59.2, y: 69.5, w: 22.0, z: 49 }] } },
+      { id: 'burgundy-l',     name: 'Burgundy Chair (L)',    src: '19-burgundy-armchair-left.png',room: 'salon',  defaultScale: 12.0, zIndex: 52,
+        slots: { salon: [{ x: 40.0, y: 69.8, w: 12.0, z: 52 }] } },
+      { id: 'burgundy-r',     name: 'Burgundy Chair (R)',    src: '20-burgundy-armchair-right.png',room: 'salon', defaultScale: 13.8, zIndex: 64,
+        slots: { salon: [{ x: 63.8, y: 75.6, w: 13.8, z: 64 }] } },
+      { id: 'mustard-bench',  name: 'Mustard Velvet Bench',  src: '21-mustard-velvet-bench.png',  room: 'salon',  defaultScale: 15.0, zIndex: 62,
+        slots: { salon: [{ x: 40.4, y: 76.5, w: 15.0, z: 62 }] } },
+      { id: 'mahogany-table', name: 'Mahogany Coffee Table', src: '22-mahogany-coffee-table.png', room: 'salon',  defaultScale: 16.0, zIndex: 58,
+        slots: { salon: [{ x: 50.4, y: 74.0, w: 16.0, z: 58 }] } },
+      { id: 'mahogany-side',  name: 'Curio Side Table',      src: '23-mahogany-side-table.png',   room: 'salon',  defaultScale: 9.2,  zIndex: 48,
+        slots: { salon: [{ x: 32.8, y: 71.8, w: 9.0, z: 48 }, { x: 71.5, y: 72.5, w: 9.4, z: 48 }] } },
+      { id: 'writing-desk',   name: 'Scholar Writing Desk',  src: '24-scholar-writing-desk.png',  room: 'salon',  defaultScale: 16.0, zIndex: 44,
+        slots: { salon: [{ x: 18.5, y: 69.5, w: 16.0, z: 44 }] } },
+      { id: 'desk-chair',     name: 'Scholar Desk Chair',    src: '25-scholar-desk-chair.png',    room: 'salon',  defaultScale: 8.6,  zIndex: 47,
+        slots: { salon: [{ x: 23.5, y: 70.5, w: 8.6, z: 47 }] } },
+      { id: 'gold-clock',     name: 'Grand Baroque Clock',   src: '26-grand-gold-clock.png',      room: 'salon',  defaultScale: 12.2, zIndex: 28,
+        slots: { salon: [{ x: 68.0, y: 56.5, w: 12.2, z: 28 }] } },
+      { id: 'armor',          name: 'Knight Armor Torso',    src: '27-knight-armor-torso.png',    room: 'salon',  defaultScale: 9.0,  zIndex: 27,
+        slots: { salon: [{ x: 56.2, y: 54.5, w: 9.0, z: 27 }] } },
+      { id: 'relic-set',      name: 'Gilded Relic Set',      src: '28-right-niche-relic-set.png', room: 'salon',  defaultScale: 9.4,  zIndex: 28,
+        slots: { salon: [{ x: 82.5, y: 58.2, w: 9.4, z: 28 }] } },
+      { id: 'telescope',      name: 'Brass Telescope',       src: '29-brass-telescope.png',       room: 'salon',  defaultScale: 8.5,  zIndex: 34,
+        slots: { salon: [{ x: 41.2, y: 62.5, w: 8.5, z: 34 }] } },
+      { id: 'floor-globe',    name: 'Antique Floor Globe',   src: '30-antique-floor-globe.png',   room: 'salon',  defaultScale: 7.4,  zIndex: 38,
+        slots: { salon: [{ x: 45.3, y: 66.5, w: 7.4, z: 38 }] } },
+      { id: 'harp',           name: 'Wooden Harp',           src: '31-antique-wooden-harp.png',   room: 'salon',  defaultScale: 8.6,  zIndex: 40,
+        slots: { salon: [{ x: 77.8, y: 67.5, w: 8.6, z: 40 }] } },
+      { id: 'book-stack',     name: 'Antique Book Stack',    src: '32-antique-book-stack.png',    room: 'salon',  defaultScale: 6.2,  zIndex: 42,
+        slots: { salon: [{ x: 81.8, y: 70.8, w: 6.2, z: 42 }] } },
+      { id: 'desk-fern',      name: 'Potted Desk Fern',      src: '33-potted-desk-fern.png',      room: 'salon',  defaultScale: 8.4,  zIndex: 46,
+        slots: { salon: [{ x: 15.5, y: 62.8, w: 8.4, z: 46 }] } },
+      { id: 'palm',           name: 'Tall Parlor Palm',      src: '34-tall-potted-palm.png',      room: 'salon',  defaultScale: 11.8, zIndex: 31,
+        slots: { salon: [{ x: 48.5, y: 61.0, w: 11.8, z: 31 }] } },
+      { id: 'bankers-lamp',   name: "Banker's Desk Lamp",    src: '35-bankers-desk-lamp.png',     room: 'salon',  defaultScale: 4.5,  zIndex: 46,
+        slots: { salon: [{ x: 23.0, y: 64.5, w: 4.5, z: 46 }] } },
+      { id: 'niche-lantern',  name: 'Niche Brass Lantern',   src: '36-niche-brass-lantern.png',   room: 'salon',  defaultScale: 5.0,  zIndex: 29,
+        slots: { salon: [{ x: 56.1, y: 61.5, w: 5.0, z: 29 }] } },
+      { id: 'candelabra',     name: '5-Arm Candelabra',      src: '37-standing-candelabra.png',   room: 'salon',  defaultScale: 9.0,  zIndex: 45,
+        slots: { salon: [{ x: 85.8, y: 63.8, w: 9.0, z: 45 }] } },
+      { id: 'spark-screen',   name: 'Firepit w/ Screen',     src: '38-firepit-spark-screen.png',  room: 'salon',  defaultScale: 9.8,  zIndex: 75,
+        slots: { salon: [{ x: 52.8, y: 82.8, w: 9.8, z: 75 }] } }
+    ];
+
+    const WEATHERS = {
+      sunshine:   { label: 'Sunshine',   icon: '☀️', tint: 'rgba(255, 232, 180, 0.14)' },
+      raining:    { label: 'Raining',    icon: '🌧️', tint: 'rgba(120, 152, 178, 0.22)' },
+      thundering: { label: 'Thundering', icon: '⛈️', tint: 'rgba(54, 68, 92, 0.36)' },
+      windy:      { label: 'Windy',      icon: '🍃', tint: 'rgba(214, 234, 222, 0.18)' }
+    };
+
+    /* =========================================================================
+     * 1. SAFE NUMBER, SLOT & TRANSFORM HELPERS
+     * ========================================================================= */
+    function safeNum(val, fallback = 0) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function getStickerDef(id) {
+      return STICKERS.find(s => s.id === id);
+    }
+
+    function getSlotsForMode(mode) {
+      if (mode !== 'roman' && mode !== 'salon') return [];
+      const list = [];
+      STICKERS.forEach(def => {
+        const slots = def.slots[mode];
+        if (!slots) return;
+        slots.forEach((s, idx) => {
+          list.push({
+            slotKey: `${mode}:${def.id}:${idx}`,
+            stickerId: def.id,
+            def,
+            x: s.x,
+            y: s.y,
+            w: s.w,
+            z: s.z
+          });
+        });
+      });
+      return list;
+    }
+
+    function normalizeStickerItem(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const def = getStickerDef(raw.stickerId);
+      if (!def) return null;
+      return {
+        uid: typeof raw.uid === 'string' && raw.uid ? raw.uid : ('stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        stickerId: def.id,
+        xPct: Math.max(3, Math.min(97, safeNum(raw.xPct, 50))),
+        yPct: Math.max(3, Math.min(97, safeNum(raw.yPct, 60))),
+        scale: Math.max(0.4, Math.min(2.5, safeNum(raw.scale, 1))),
+        flipX: Boolean(raw.flipX),
+        skewX: Math.max(-35, Math.min(35, safeNum(raw.skewX, 0))),
+        skewY: Math.max(-35, Math.min(35, safeNum(raw.skewY, 0))),
+        rotate: Math.max(-180, Math.min(180, safeNum(raw.rotate, 0))),
+        zIndex: Math.max(1, Math.round(safeNum(raw.zIndex, def.zIndex || 30))),
+        snappedSlotKey: typeof raw.snappedSlotKey === 'string' ? raw.snappedSlotKey : null,
+        freeMove: Boolean(raw.freeMove),
+        locked: Boolean(raw.locked)
+      };
+    }
+
+    function buildTransform(item, includeTranslate = true) {
+      const sx = safeNum(item.skewX, 0);
+      const sy = safeNum(item.skewY, 0);
+      const rot = safeNum(item.rotate, 0);
+      const flip = item.flipX ? -1 : 1;
+      const prefix = includeTranslate ? 'translate(-50%, -50%) ' : '';
+      return `${prefix}skew(${sx}deg, ${sy}deg) rotate(${rot}deg) scaleX(${flip})`;
+    }
+
+    function createFallbackSVG(label, filename) {
+      const safeName = String(label || 'Prop').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeFile = String(filename || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const shortFile = safeFile.length > 18 ? safeFile.slice(0, 15) + '...' : safeFile;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect x="6" y="6" width="108" height="108" rx="20" fill="#1B1D24" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="60" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#22D3EE">${safeName}</text>
+        <text x="60" y="74" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#9E978B">${shortFile}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    /* =========================================================================
+     * 2. PROCEDURAL WEB AUDIO (Room 01 Cozy Tactile SFX)
+     * ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      ambientSource: null,
+      ambientGain: null,
+      thunderTimer: null,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) { /* ignore */ }
+      },
+
+      stopAmbient() {
+        if (this.thunderTimer) {
+          clearInterval(this.thunderTimer);
+          this.thunderTimer = null;
+        }
+        if (this.ambientSource) {
+          try { this.ambientSource.stop(); } catch (e) { /* ignore */ }
+          this.ambientSource.disconnect();
+          this.ambientSource = null;
+        }
+        if (this.ambientGain) {
+          this.ambientGain.disconnect();
+          this.ambientGain = null;
+        }
+      },
+
+      createPinkNoiseBuffer(ctx) {
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const out = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      },
+
+      playThunderRumble() {
+        if (!this.enabled || !this.ctx || state.weather !== 'thundering') return;
+        const now = this.ctx.currentTime;
+        const buf = this.createPinkNoiseBuffer(this.ctx);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140, now);
+        filter.frequency.exponentialRampToValueAtTime(55, now + 2.4);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+        src.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+        src.start(now); src.stop(now + 2.7);
+      },
+
+      updateAmbient(weather) {
+        this.stopAmbient();
+        if (!this.enabled || weather === 'sunshine') return;
+        this.init();
+        if (!this.ctx) return;
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.createPinkNoiseBuffer(this.ctx);
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        if (weather === 'raining' || weather === 'thundering') {
+          filter.type = 'bandpass';
+          filter.frequency.value = weather === 'thundering' ? 700 : 950;
+          filter.Q.value = 0.6;
+          gain.gain.value = weather === 'thundering' ? 0.32 : 0.22;
+        } else if (weather === 'windy') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 420;
+          filter.Q.value = 2.2;
+          gain.gain.value = 0.20;
+        }
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+        this.ambientSource = src;
+        this.ambientGain = gain;
+
+        if (weather === 'thundering') {
+          this.playThunderRumble();
+          this.thunderTimer = setInterval(() => {
+            if (Math.random() > 0.35) this.playThunderRumble();
+          }, 6800);
+        }
+      },
+
+      playPeel() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.08);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.10, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.1);
+      },
+
+      playPop() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.12);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.14);
+      },
+
+      playChime() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.075);
+          gain.gain.setValueAtTime(0.001, now + i * 0.075);
+          gain.gain.linearRampToValueAtTime(0.08, now + i * 0.075 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.85);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.075); osc.stop(now + i * 0.075 + 0.9);
+        });
+      },
+
+      playClick() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(380, now + 0.04);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.05);
+      },
+
+      playRemove() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.12);
+        gain.gain.setValueAtTime(0.10, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.14);
+      }
+    };
+
+    /* =========================================================================
+     * 3. STATE & LOCALSTORAGE (Default: Free Mix)
+     * ========================================================================= */
+    const STORAGE_KEY = 'isocozy_room08_clean_v1';
+    const state = {
+      mode: 'free',          // 'free' | 'roman' | 'salon'
+      freeFilter: 'all',     // 'all' | 'roman' | 'salon' (used only in Free Mix)
+      weather: 'sunshine',   // 'sunshine' | 'raining' | 'thundering' | 'windy'
+      peekConcept: 'roman',  // 'roman' | 'salon' (used when peeking in Free Mix)
+      posterFrame: true,
+      posterTitle: '',
+      posterSubtitle: '',
+      placed: [],
+      selectedUid: null,
+      pendingStickerId: null,
+      nextZ: 100,
+      celebrated: { roman: false, salon: false }
+    };
+
+    const view = {
+      zoom: 1,
+      minZoom: 1,
+      maxZoom: 3,            // 100% - 300% zoom
+      panX: 0,
+      panY: 0
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          freeFilter: state.freeFilter,
+          weather: state.weather,
+          placed: state.placed,
+          nextZ: state.nextZ
+        }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && ['free', 'roman', 'salon'].includes(parsed.mode)) state.mode = parsed.mode;
+        if (parsed && ['all', 'roman', 'salon'].includes(parsed.freeFilter)) state.freeFilter = parsed.freeFilter;
+        if (parsed && WEATHERS[parsed.weather]) state.weather = parsed.weather;
+        if (parsed && Array.isArray(parsed.placed)) {
+          state.placed = parsed.placed.map(normalizeStickerItem).filter(Boolean);
+        }
+        if (parsed && Number.isFinite(Number(parsed.nextZ))) {
+          state.nextZ = Math.max(100, Math.round(Number(parsed.nextZ)));
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    /* =========================================================================
+     * 4. DOM REFERENCES
+     * ========================================================================= */
+    const topNavHeader = document.getElementById('top-nav-header');
+    const desktopBanner = document.getElementById('desktop-banner');
+    const stageViewport = document.getElementById('stage-viewport');
+    const roomStage = document.getElementById('room-stage');
+    const roomBgImg = document.getElementById('room-bg-img');
+    const peekImg = document.getElementById('peek-img');
+    const peekOverlay = document.getElementById('peek-overlay');
+    const peekBanner = document.getElementById('peek-banner');
+    const peekLabel = document.getElementById('peek-label');
+    const btnPeekSwitch = document.getElementById('btn-peek-switch');
+    const bgFallback = document.getElementById('bg-fallback');
+    const bgFallbackName = document.getElementById('bg-fallback-name');
+    const guideLayer = document.getElementById('guide-layer');
+    const stickersLayer = document.getElementById('stickers-layer');
+    const stickerTray = document.getElementById('sticker-tray');
+    const freeFilterBar = document.getElementById('free-filter-bar');
+    const selectionToolbar = document.getElementById('selection-toolbar');
+    const angleDrawer = document.getElementById('angle-drawer');
+    const btnToggleAngle = document.getElementById('btn-toggle-angle');
+    const scaleBadge = document.getElementById('scale-badge');
+    const skewXSlider = document.getElementById('skewx-slider');
+    const skewXBadge = document.getElementById('skewx-badge');
+    const skewYSlider = document.getElementById('skewy-slider');
+    const skewYBadge = document.getElementById('skewy-badge');
+    const rotateSlider = document.getElementById('rotate-slider');
+    const rotateBadge = document.getElementById('rotate-badge');
+    const dragGhost = document.getElementById('drag-ghost');
+    const progressText = document.getElementById('progress-text');
+    const progressDot = document.getElementById('progress-dot');
+    const placeModeBanner = document.getElementById('place-mode-banner');
+    const placeModeName = document.getElementById('place-mode-name');
+    const btnZoomReset = document.getElementById('btn-zoom-reset');
+
+    const weatherTint = document.getElementById('weather-tint');
+    const weatherSunbeam = document.getElementById('weather-sunbeam');
+    const weatherLightning = document.getElementById('weather-lightning');
+    const weatherCanvas = document.getElementById('weather-canvas');
+    const wCtx = weatherCanvas.getContext('2d');
+
+    const layersPanel = document.getElementById('layers-panel');
+    const layersList = document.getElementById('layers-list');
+    const layersCountPill = document.getElementById('layers-count-pill');
+    const btnLayers = document.getElementById('btn-layers');
+    const btnLockProp = document.getElementById('btn-lock-prop');
+    const lockPropIcon = document.getElementById('lock-prop-icon');
+    const lockPropLabel = document.getElementById('lock-prop-label');
+
+    function positionLayersPanel() {
+      if (!topNavHeader || !layersPanel) return;
+      const rect = topNavHeader.getBoundingClientRect();
+      const topPx = Math.max(12, Math.min(Math.round(rect.bottom + 8), Math.max(12, window.innerHeight - 220)));
+      layersPanel.style.top = `${topPx}px`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), 2600);
+    }
+
+    async function copyTextSafely(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback */ }
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+
+    // Desktop Recommended Banner controls (mobile/tablet only)
+    const DESKTOP_BANNER_KEY = 'isocozy_room08_desktop_banner_dismissed';
+    try {
+      if (desktopBanner && sessionStorage.getItem(DESKTOP_BANNER_KEY) === '1') {
+        desktopBanner.classList.add('hidden');
+      }
+    } catch (e) { /* ignore */ }
+
+    const btnDismissDesktopBanner = document.getElementById('btn-dismiss-desktop-banner');
+    if (btnDismissDesktopBanner && desktopBanner) {
+      btnDismissDesktopBanner.addEventListener('click', () => {
+        desktopBanner.classList.add('hidden');
+        try { sessionStorage.setItem(DESKTOP_BANNER_KEY, '1'); } catch (e) { /* ignore */ }
+        SoundFX.playClick();
+        requestAnimationFrame(() => {
+          resizeWeatherCanvas();
+          applyZoomTransform(false);
+          if (!layersPanel.classList.contains('hidden')) positionLayersPanel();
+        });
+      });
+    }
+
+    const btnCopyDesktopLink = document.getElementById('btn-copy-desktop-link');
+    if (btnCopyDesktopLink) {
+      btnCopyDesktopLink.addEventListener('click', async () => {
+        const ok = await copyTextSafely(window.location.href);
+        SoundFX.playPop();
+        showToast(ok ? 'Link copied — open it on Desktop to play!' : 'Copy this page URL to open on Desktop.');
+      });
+    }
+
+    function spawnSparkles(xPct, yPct, count = 12) {
+      const colors = ['#22D3EE', '#8B5CF6', '#EC4899', '#FF7A45', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = 26 + Math.random() * 44;
+        p.style.left = `${xPct}%`;
+        p.style.top = `${yPct}%`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        const color = colors[i % colors.length];
+        p.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="${color}"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`;
+        stickersLayer.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    /* =========================================================================
+     * 5. ZOOM, PAN & PINCH ENGINE (100% - 300%)
+     * ========================================================================= */
+    function clampPan() {
+      const vw = stageViewport.clientWidth || 1;
+      const vh = stageViewport.clientHeight || 1;
+      const maxX = Math.max(0, (vw * (view.zoom - 1)) / 2);
+      const maxY = Math.max(0, (vh * (view.zoom - 1)) / 2);
+      view.panX = Math.max(-maxX, Math.min(maxX, view.panX));
+      view.panY = Math.max(-maxY, Math.min(maxY, view.panY));
+    }
+
+    function applyZoomTransform(animate = true) {
+      clampPan();
+      roomStage.classList.toggle('is-panning', !animate);
+      roomStage.style.transform = `translate(${view.panX}px, ${view.panY}px) scale(${view.zoom})`;
+      btnZoomReset.textContent = `${Math.round(view.zoom * 100)}%`;
+      stageViewport.style.cursor = state.pendingStickerId ? 'crosshair' : (view.zoom > 1 ? 'grab' : 'default');
+    }
+
+    function setZoom(nextZoom, animate = true) {
+      view.zoom = Math.max(view.minZoom, Math.min(view.maxZoom, +nextZoom.toFixed(2)));
+      if (view.zoom <= 1.01) {
+        view.zoom = 1;
+        view.panX = 0;
+        view.panY = 0;
+      }
+      applyZoomTransform(animate);
+    }
+
+    document.getElementById('btn-zoom-in').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playClick();
+      setZoom(view.zoom + 0.35);
+    });
+    document.getElementById('btn-zoom-out').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playClick();
+      setZoom(view.zoom - 0.35);
+    });
+    btnZoomReset.addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playClick();
+      setZoom(1);
+    });
+
+    stageViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.18 : -0.18;
+      setZoom(view.zoom + delta, false);
+    }, { passive: false });
+
+    const activePointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+    let pinchMidStart = null;
+    let panStart = null;
+    let stageMoved = false;
+
+    function clientToRoomPct(clientX, clientY) {
+      const rect = roomStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      return {
+        xPct: ((clientX - rect.left) / rect.width) * 100,
+        yPct: ((clientY - rect.top) / rect.height) * 100,
+        inside: clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom
+      };
+    }
+
+    stageViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#zoom-controls') || e.target.closest('#place-mode-banner') || e.target.closest('#peek-banner')) return;
+      if (e.target.closest('.placed-sticker') && !state.pendingStickerId) return;
+
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      stageMoved = false;
+
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        pinchStartZoom = view.zoom;
+        pinchMidStart = {
+          x: (pts[0].x + pts[1].x) / 2,
+          y: (pts[0].y + pts[1].y) / 2,
+          panX: view.panX,
+          panY: view.panY
+        };
+        panStart = null;
+      } else if (activePointers.size === 1) {
+        panStart = { x: e.clientX, y: e.clientY, panX: view.panX, panY: view.panY };
+      }
+    });
+
+    stageViewport.addEventListener('pointermove', (e) => {
+      if (state.pendingStickerId && e.pointerType === 'mouse' && activePointers.size === 0) {
+        const pt = clientToRoomPct(e.clientX, e.clientY);
+        if (pt && pt.inside) {
+          dragGhost.style.display = 'flex';
+          dragGhost.style.left = `${e.clientX}px`;
+          dragGhost.style.top = `${e.clientY}px`;
+          highlightNearbySlot(state.pendingStickerId, pt.xPct, pt.yPct, null);
+        }
+      }
+
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2 && pinchMidStart) {
+        stageMoved = true;
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        view.zoom = Math.max(view.minZoom, Math.min(view.maxZoom, pinchStartZoom * (dist / pinchStartDist)));
+        view.panX = pinchMidStart.panX + (midX - pinchMidStart.x);
+        view.panY = pinchMidStart.panY + (midY - pinchMidStart.y);
+        applyZoomTransform(false);
+      } else if (activePointers.size === 1 && panStart && view.zoom > 1) {
+        const dx = e.clientX - panStart.x;
+        const dy = e.clientY - panStart.y;
+        if (Math.hypot(dx, dy) > 5) {
+          stageMoved = true;
+          view.panX = panStart.panX + dx;
+          view.panY = panStart.panY + dy;
+          applyZoomTransform(false);
+        }
+      }
+    });
+
+    stageViewport.addEventListener('pointerleave', () => {
+      if (state.pendingStickerId) {
+        dragGhost.style.display = 'none';
+        guideLayer.querySelectorAll('.is-near').forEach(el => el.classList.remove('is-near'));
+      }
+    });
+
+    function handleStagePointerEnd(e) {
+      const wasActive = activePointers.has(e.pointerId);
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchMidStart = null;
+
+      if (wasActive && activePointers.size === 0 && !stageMoved) {
+        if (state.pendingStickerId) {
+          const pt = clientToRoomPct(e.clientX, e.clientY);
+          if (pt && pt.inside) {
+            const idToPlace = state.pendingStickerId;
+            setPendingSticker(null);
+            addSticker(idToPlace, pt.xPct, pt.yPct);
+          }
+        } else if (!e.target.closest('.placed-sticker')) {
+          selectSticker(null);
+        }
+      }
+    }
+    stageViewport.addEventListener('pointerup', handleStagePointerEnd);
+    stageViewport.addEventListener('pointercancel', handleStagePointerEnd);
+
+    /* =========================================================================
+     * 6. CLICK-TO-PLACE MODE HELPER
+     * ========================================================================= */
+    function setPendingSticker(stickerId) {
+      state.pendingStickerId = stickerId;
+      guideLayer.querySelectorAll('.is-near').forEach(el => el.classList.remove('is-near'));
+
+      if (stickerId) {
+        const def = getStickerDef(stickerId);
+        if (def) {
+          selectSticker(null);
+          placeModeName.textContent = def.name;
+          placeModeBanner.classList.remove('hidden');
+          stageViewport.classList.add('is-placing');
+
+          const ghostImg = document.createElement('img');
+          ghostImg.src = def.src;
+          ghostImg.className = 'w-full h-full object-contain tray-img opacity-90';
+          ghostImg.onerror = () => { ghostImg.src = createFallbackSVG(def.name, def.src); };
+          dragGhost.innerHTML = '';
+          dragGhost.appendChild(ghostImg);
+        }
+      } else {
+        placeModeBanner.classList.add('hidden');
+        stageViewport.classList.remove('is-placing');
+        dragGhost.style.display = 'none';
+      }
+      renderTray();
+    }
+
+    document.getElementById('btn-cancel-place').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playClick();
+      setPendingSticker(null);
+    });
+
+    /* =========================================================================
+     * 7. AMBIENT WEATHER CANVAS ENGINE (from Room 05)
+     * ========================================================================= */
+    let weatherParticles = [];
+
+    function resizeWeatherCanvas() {
+      weatherCanvas.width = Math.max(1, Math.floor(stageViewport.clientWidth || 640));
+      weatherCanvas.height = Math.max(1, Math.floor(stageViewport.clientHeight || 640));
+    }
+
+    function seedWeatherParticles() {
+      const w = weatherCanvas.width || 640;
+      const h = weatherCanvas.height || 640;
+      weatherParticles = [];
+
+      if (state.weather === 'sunshine') {
+        for (let i = 0; i < 28; i++) {
+          weatherParticles.push({
+            x: Math.random() * w * 0.8,
+            y: Math.random() * h * 0.8,
+            r: 1.5 + Math.random() * 2.8,
+            vx: 0.12 + Math.random() * 0.18,
+            vy: -0.08 + Math.random() * 0.22,
+            alpha: 0.28 + Math.random() * 0.45
+          });
+        }
+      } else if (state.weather === 'raining' || state.weather === 'thundering') {
+        const count = state.weather === 'thundering' ? 105 : 62;
+        for (let i = 0; i < count; i++) {
+          weatherParticles.push({
+            x: Math.random() * w * 1.25,
+            y: Math.random() * h,
+            len: state.weather === 'thundering' ? 18 + Math.random() * 14 : 12 + Math.random() * 10,
+            speed: state.weather === 'thundering' ? 8 + Math.random() * 4 : 5.5 + Math.random() * 3,
+            alpha: 0.28 + Math.random() * 0.35
+          });
+        }
+      } else if (state.weather === 'windy') {
+        const leafColors = ['#F0C97D', '#A8C3B4', '#F4B8A1', '#E8DDD0'];
+        for (let i = 0; i < 20; i++) {
+          weatherParticles.push({
+            type: i < 6 ? 'streak' : 'leaf',
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: i < 6 ? 4.5 + Math.random() * 2 : 1.6 + Math.random() * 1.6,
+            vy: Math.sin(Math.random() * Math.PI) * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            size: i < 6 ? 48 + Math.random() * 58 : 4.5 + Math.random() * 4,
+            color: leafColors[i % leafColors.length]
+          });
+        }
+      }
+    }
+
+    function animateWeather() {
+      const w = weatherCanvas.width;
+      const h = weatherCanvas.height;
+      wCtx.clearRect(0, 0, w, h);
+
+      if (state.weather === 'sunshine') {
+        weatherParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x > w || p.y < 0 || p.y > h) {
+            p.x = Math.random() * w * 0.45;
+            p.y = Math.random() * h * 0.65;
+          }
+          wCtx.beginPath();
+          wCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          wCtx.fillStyle = `rgba(255, 244, 200, ${p.alpha})`;
+          wCtx.fill();
+        });
+      } else if (state.weather === 'raining' || state.weather === 'thundering') {
+        wCtx.lineWidth = state.weather === 'thundering' ? 1.6 : 1.2;
+        wCtx.lineCap = 'round';
+        weatherParticles.forEach(p => {
+          p.x -= p.speed * 0.35;
+          p.y += p.speed;
+          if (p.y > h + 20 || p.x < -20) {
+            p.y = -20;
+            p.x = Math.random() * w * 1.3;
+          }
+          wCtx.strokeStyle = state.weather === 'thundering'
+            ? `rgba(215, 230, 248, ${p.alpha})`
+            : `rgba(225, 240, 252, ${p.alpha})`;
+          wCtx.beginPath();
+          wCtx.moveTo(p.x, p.y);
+          wCtx.lineTo(p.x - p.len * 0.35, p.y + p.len);
+          wCtx.stroke();
+        });
+      } else if (state.weather === 'windy') {
+        const t = performance.now() * 0.002;
+        weatherParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += Math.sin(t + p.phase) * 0.7;
+          if (p.x > w + 60) {
+            p.x = -60;
+            p.y = Math.random() * h;
+          }
+          if (p.type === 'streak') {
+            wCtx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+            wCtx.lineWidth = 1.4;
+            wCtx.beginPath();
+            wCtx.moveTo(p.x, p.y);
+            wCtx.quadraticCurveTo(p.x + p.size * 0.5, p.y - 6, p.x + p.size, p.y);
+            wCtx.stroke();
+          } else {
+            wCtx.save();
+            wCtx.translate(p.x, p.y);
+            wCtx.rotate(t + p.phase);
+            wCtx.fillStyle = p.color;
+            wCtx.beginPath();
+            wCtx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            wCtx.fill();
+            wCtx.restore();
+          }
+        });
+      }
+
+      requestAnimationFrame(animateWeather);
+    }
+
+    function applyWeather(weatherKey, playAudio = false) {
+      if (!WEATHERS[weatherKey]) weatherKey = 'sunshine';
+      state.weather = weatherKey;
+
+      weatherTint.style.backgroundColor = WEATHERS[weatherKey].tint;
+      weatherSunbeam.classList.toggle('hidden', weatherKey !== 'sunshine');
+      weatherLightning.classList.toggle('hidden', weatherKey !== 'thundering');
+
+      document.querySelectorAll('.weather-btn').forEach(btn => {
+        const active = btn.dataset.weather === weatherKey;
+        btn.className = `weather-btn px-2 sm:px-3 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+          active
+            ? 'bg-amber-400/20 text-amber-200 border border-amber-400/45 shadow-sm'
+            : 'text-muted hover:text-ivory border border-transparent'
+        }`;
+      });
+
+      resizeWeatherCanvas();
+      seedWeatherParticles();
+      if (playAudio) SoundFX.updateAmbient(weatherKey);
+      saveState();
+    }
+
+    document.getElementById('weather-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-weather]');
+      if (!btn) return;
+      SoundFX.playClick();
+      applyWeather(btn.dataset.weather, true);
+    });
+
+    window.addEventListener('resize', () => {
+      resizeWeatherCanvas();
+      applyZoomTransform(false);
+      if (!layersPanel.classList.contains('hidden')) positionLayersPanel();
+    });
+
+    window.addEventListener('scroll', () => {
+      if (!layersPanel.classList.contains('hidden')) positionLayersPanel();
+    }, { passive: true });
+
+    /* =========================================================================
+     * 8. GUIDED MODE MATCHING & SNAP ENGINE
+     * ========================================================================= */
+    function getMatchedSlotMap(mode) {
+      const slots = getSlotsForMode(mode);
+      const matched = new Map();
+      const usedUids = new Set();
+
+      slots.forEach(s => {
+        const found = state.placed.find(p =>
+          !usedUids.has(p.uid) &&
+          p.stickerId === s.stickerId &&
+          p.snappedSlotKey === s.slotKey &&
+          Math.hypot(p.xPct - s.x, p.yPct - s.y) < 10.5
+        );
+        if (found) {
+          matched.set(s.slotKey, found);
+          usedUids.add(found.uid);
+        }
+      });
+
+      slots.forEach(s => {
+        if (matched.has(s.slotKey)) return;
+        let best = null;
+        let bestDist = 9.5;
+        state.placed.forEach(p => {
+          if (usedUids.has(p.uid) || p.stickerId !== s.stickerId) return;
+          const d = Math.hypot(p.xPct - s.x, p.yPct - s.y);
+          if (d <= bestDist) {
+            bestDist = d;
+            best = p;
+          }
+        });
+        if (best) {
+          matched.set(s.slotKey, best);
+          usedUids.add(best.uid);
+        }
+      });
+
+      return { slots, matched };
+    }
+
+    function findMagneticSlot(stickerId, xPct, yPct, excludeUid = null) {
+      if (state.mode !== 'roman' && state.mode !== 'salon') return null;
+      const { slots, matched } = getMatchedSlotMap(state.mode);
+      let bestSlot = null;
+      let bestDist = window.innerWidth < 1024 ? 10.5 : 7.5;
+
+      for (const s of slots) {
+        if (s.stickerId !== stickerId) continue;
+        const occupant = matched.get(s.slotKey);
+        if (occupant && occupant.uid !== excludeUid) continue;
+        const d = Math.hypot(xPct - s.x, yPct - s.y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestSlot = s;
+        }
+      }
+      return bestSlot;
+    }
+
+    function highlightNearbySlot(stickerId, xPct, yPct, excludeUid = null) {
+      const target = findMagneticSlot(stickerId, xPct, yPct, excludeUid);
+      guideLayer.querySelectorAll('.guide-target').forEach(el => {
+        el.classList.toggle('is-near', Boolean(target && el.dataset.slotKey === target.slotKey));
+      });
+    }
+
+    /* =========================================================================
+     * 9. RENDERING (BACKGROUND, PEEK, GUIDES, TRAY, PLACED STICKERS)
+     * ========================================================================= */
+    function renderBackground() {
+      bgFallback.classList.add('hidden');
+      roomBgImg.classList.remove('hidden');
+      roomBgImg.src = ROOM_CONFIG.emptyRoom;
+      bgFallbackName.textContent = ROOM_CONFIG.emptyRoom;
+      syncPeekSource();
+    }
+
+    function syncPeekSource() {
+      const activeConcept = (state.mode === 'roman' || state.mode === 'salon') ? state.mode : state.peekConcept;
+      const meta = ROOM_CONFIG.concepts[activeConcept] || ROOM_CONFIG.concepts.roman;
+      peekImg.src = meta.image;
+      peekLabel.textContent = `${meta.title} Guide`;
+      btnPeekSwitch.classList.toggle('hidden', state.mode !== 'free');
+    }
+
+    roomBgImg.addEventListener('error', () => {
+      roomBgImg.classList.add('hidden');
+      bgFallback.classList.remove('hidden');
+    });
+
+    function renderGuides() {
+      guideLayer.innerHTML = '';
+      if (state.mode !== 'roman' && state.mode !== 'salon') return;
+
+      const { slots, matched } = getMatchedSlotMap(state.mode);
+      slots.forEach(s => {
+        if (matched.has(s.slotKey)) return;
+        const el = document.createElement('div');
+        el.className = 'guide-target';
+        el.dataset.slotKey = s.slotKey;
+        el.dataset.targetFor = s.stickerId;
+        el.style.left = `${s.x}%`;
+        el.style.top = `${s.y}%`;
+        el.style.width = `${s.w}%`;
+        el.style.zIndex = s.z;
+
+        const img = document.createElement('img');
+        img.src = s.def.src;
+        img.alt = '';
+        img.onerror = () => { img.src = createFallbackSVG(s.def.name, s.def.src); };
+        el.appendChild(img);
+        guideLayer.appendChild(el);
+      });
+    }
+
+    function getVisibleTrayStickers() {
+      if (state.mode === 'roman') {
+        return STICKERS.filter(s => s.room === 'shared' || s.room === 'roman');
+      }
+      if (state.mode === 'salon') {
+        return STICKERS.filter(s => s.room === 'shared' || s.room === 'salon');
+      }
+      if (state.freeFilter === 'roman') return STICKERS.filter(s => s.room === 'shared' || s.room === 'roman');
+      if (state.freeFilter === 'salon') return STICKERS.filter(s => s.room === 'shared' || s.room === 'salon');
+      return STICKERS;
+    }
+
+    function renderTray() {
+      const visible = getVisibleTrayStickers();
+      const countBadge = document.getElementById('sticker-count-badge');
+      if (countBadge) countBadge.textContent = visible.length;
+
+      freeFilterBar.classList.toggle('hidden', state.mode !== 'free');
+      freeFilterBar.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.freeFilter;
+        btn.className = `filter-btn flex-1 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+          active ? 'prism-active' : 'bg-panelSoft/80 text-muted hover:text-ivory border border-line/60'
+        }`;
+      });
+
+      const isGuided = state.mode === 'roman' || state.mode === 'salon';
+      const { slots, matched } = isGuided ? getMatchedSlotMap(state.mode) : { slots: [], matched: new Map() };
+
+      stickerTray.innerHTML = '';
+
+      visible.forEach(def => {
+        let totalSlots = 0;
+        let doneSlots = 0;
+        if (isGuided) {
+          slots.forEach(s => {
+            if (s.stickerId === def.id) {
+              totalSlots++;
+              if (matched.has(s.slotKey)) doneSlots++;
+            }
+          });
+        }
+
+        const remaining = Math.max(0, totalSlots - doneSlots);
+        const isDone = isGuided && totalSlots > 0 && remaining === 0;
+        const isArmed = state.pendingStickerId === def.id;
+
+        const card = document.createElement('div');
+        card.className = `tray-item shrink-0 w-[78px] sm:w-[86px] lg:w-auto border border-line rounded-2xl p-1.5 sm:p-2 flex flex-col items-center gap-1 cursor-grab active:cursor-grabbing relative ${isDone ? 'is-completed' : ''} ${isArmed ? 'is-armed' : ''}`;
+
+        if (isDone) {
+          const check = document.createElement('span');
+          check.className = 'absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald text-white text-[10px] flex items-center justify-center font-bold shadow';
+          check.textContent = '✓';
+          card.appendChild(check);
+        } else if (isGuided && remaining > 1) {
+          const qty = document.createElement('span');
+          qty.className = 'absolute top-1 right-1 px-1.5 h-4 rounded-full bg-obsidian/90 border border-prismCyan/45 text-white text-[9.5px] font-semibold flex items-center justify-center';
+          qty.textContent = `×${remaining}`;
+          card.appendChild(qty);
+        }
+
+        const wrap = document.createElement('div');
+        wrap.className = 'w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center pointer-events-none';
+        const img = document.createElement('img');
+        img.src = def.src;
+        img.alt = def.name;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-contain tray-img';
+        img.onerror = () => { img.src = createFallbackSVG(def.name, def.src); };
+        wrap.appendChild(img);
+
+        const label = document.createElement('span');
+        label.className = 'text-[10px] sm:text-[11px] font-medium text-ivory/85 truncate w-full text-center pointer-events-none';
+        label.textContent = def.name;
+
+        card.appendChild(wrap);
+        card.appendChild(label);
+        card.addEventListener('pointerdown', (e) => handleTrayPointerDown(e, def));
+        stickerTray.appendChild(card);
+      });
+    }
+
+    function renderPlacedStickers(popUid = null) {
+      stickersLayer.innerHTML = '';
+      const sorted = [...state.placed].sort((a, b) => safeNum(a.zIndex, 1) - safeNum(b.zIndex, 1));
+
+      sorted.forEach(item => {
+        const def = getStickerDef(item.stickerId);
+        if (!def) return;
+        const el = document.createElement('div');
+        el.className = 'placed-sticker';
+        if (item.uid === state.selectedUid) el.classList.add('is-selected');
+        if (item.locked) el.classList.add('is-locked');
+        if (item.uid === popUid) el.classList.add('animate-bounce-drop');
+        el.dataset.uid = item.uid;
+        el.style.left = `${safeNum(item.xPct, 50)}%`;
+        el.style.top = `${safeNum(item.yPct, 60)}%`;
+        el.style.width = `${(def.defaultScale || 12) * safeNum(item.scale, 1)}%`;
+        el.style.zIndex = safeNum(item.zIndex, 30);
+        el.style.transform = buildTransform(item, true);
+
+        const visual = document.createElement('div');
+        visual.className = 'sticker-visual';
+        const img = document.createElement('img');
+        img.src = def.src;
+        img.alt = def.name;
+        img.className = 'w-full h-auto block room-prop-img pointer-events-none';
+        img.onerror = () => { img.src = createFallbackSVG(def.name, def.src); };
+        visual.appendChild(img);
+        el.appendChild(visual);
+
+        const lockPip = document.createElement('span');
+        lockPip.className = 'lock-pip';
+        lockPip.textContent = '🔒';
+        el.appendChild(lockPip);
+
+        el.addEventListener('pointerdown', (e) => handlePlacedPointerDown(e, item, el));
+        stickersLayer.appendChild(el);
+      });
+
+      updateProgressAndToolbar();
+      renderLayersPanel();
+    }
+
+    function updatePresetHighlight(item) {
+      const sx = safeNum(item.skewX, 0);
+      const sy = safeNum(item.skewY, 0);
+      const rot = safeNum(item.rotate, 0);
+      const flip = Boolean(item.flipX);
+
+      let active = '';
+      if (sx === 0 && sy === 0 && rot === 0) active = 'normal';
+      else if (!flip && sx === 0 && sy === -12 && rot === 0) active = 'left-wall';
+      else if (flip && sx === 0 && sy === 12 && rot === 0) active = 'right-wall';
+      else if (sx === -20 && sy === 10 && rot === 0) active = 'floor';
+
+      selectionToolbar.querySelectorAll('.preset-btn').forEach(btn => {
+        const isActive = btn.dataset.preset === active;
+        btn.classList.toggle('bg-prismViolet/35', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+      });
+    }
+
+    function updateProgressAndToolbar() {
+      if (state.mode === 'roman' || state.mode === 'salon') {
+        const { slots, matched } = getMatchedSlotMap(state.mode);
+        const label = ROOM_CONFIG.concepts[state.mode].title;
+        const complete = slots.length > 0 && matched.size === slots.length;
+        progressDot.className = `w-2 h-2 rounded-full shrink-0 ${complete ? 'bg-emerald' : 'bg-prismCyan'}`;
+        progressText.textContent = `${label}: ${matched.size} / ${slots.length} placed`;
+
+        if (complete && !state.celebrated[state.mode]) {
+          state.celebrated[state.mode] = true;
+          SoundFX.playChime();
+          spawnSparkles(50, 52, 24);
+          showToast(`${label} complete! Enjoy your finished Roman atelier.`);
+        } else if (!complete) {
+          state.celebrated[state.mode] = false;
+        }
+      } else {
+        progressDot.className = 'w-2 h-2 rounded-full bg-emerald shrink-0';
+        progressText.textContent = `Free Mix: ${state.placed.length} prop${state.placed.length === 1 ? '' : 's'}`;
+      }
+
+      const sel = state.placed.find(p => p.uid === state.selectedUid);
+      if (!sel) {
+        selectionToolbar.classList.add('hidden');
+      } else {
+        selectionToolbar.classList.remove('hidden');
+        scaleBadge.textContent = `${Math.round(safeNum(sel.scale, 1) * 100)}%`;
+        const sx = safeNum(sel.skewX, 0);
+        const sy = safeNum(sel.skewY, 0);
+        const rot = safeNum(sel.rotate, 0);
+        skewXSlider.value = sx;
+        skewXBadge.textContent = `${sx}°`;
+        skewYSlider.value = sy;
+        skewYBadge.textContent = `${sy}°`;
+        rotateSlider.value = Math.max(-30, Math.min(30, rot));
+        rotateBadge.textContent = `${rot}°`;
+        updatePresetHighlight(sel);
+
+        const isLocked = Boolean(sel.locked);
+        lockPropIcon.textContent = isLocked ? '🔒' : '🔓';
+        lockPropLabel.textContent = isLocked ? 'Unlock' : 'Lock';
+        btnLockProp.classList.toggle('bg-prismViolet/30', isLocked);
+        btnLockProp.classList.toggle('text-white', isLocked);
+        btnLockProp.classList.toggle('border-prismCyan/60', isLocked);
+
+        ['scale-down', 'scale-up', 'flip', 'reset-angle'].forEach(act => {
+          const b = selectionToolbar.querySelector(`[data-action="${act}"]`);
+          if (b) {
+            b.disabled = isLocked;
+            b.classList.toggle('opacity-40', isLocked);
+            b.classList.toggle('cursor-not-allowed', isLocked);
+          }
+        });
+        [skewXSlider, skewYSlider, rotateSlider].forEach(sl => {
+          if (sl) sl.disabled = isLocked;
+        });
+        selectionToolbar.querySelectorAll('.preset-btn').forEach(b => {
+          b.disabled = isLocked;
+          b.classList.toggle('opacity-40', isLocked);
+        });
+      }
+    }
+
+    function selectSticker(uid) {
+      state.selectedUid = uid;
+      document.querySelectorAll('.placed-sticker').forEach(el => {
+        el.classList.toggle('is-selected', el.dataset.uid === uid);
+      });
+      updateProgressAndToolbar();
+      renderLayersPanel();
+    }
+
+    /* =========================================================================
+     * 10. DRAG & DROP + CLICK-TO-PLACE + MAGNETIC SNAP (Room 01 Tactile Flow)
+     * ========================================================================= */
+    function handleTrayPointerDown(e, def) {
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const isTouch = e.pointerType === 'touch';
+      let dragging = false;
+      let scrollingTray = false;
+
+      const prepareGhost = () => {
+        const ghostImg = document.createElement('img');
+        ghostImg.src = def.src;
+        ghostImg.className = 'w-full h-full object-contain tray-img';
+        ghostImg.onerror = () => { ghostImg.src = createFallbackSVG(def.name, def.src); };
+        dragGhost.innerHTML = '';
+        dragGhost.appendChild(ghostImg);
+      };
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        const dist = Math.hypot(dx, dy);
+
+        if (!dragging && !scrollingTray && dist > 8) {
+          if (isTouch && window.innerWidth < 1024 && Math.abs(dx) > Math.abs(dy)) {
+            scrollingTray = true;
+            return;
+          }
+          dragging = true;
+          SoundFX.playPeel();
+          prepareGhost();
+          dragGhost.style.display = 'flex';
+        }
+
+        if (dragging) {
+          ev.preventDefault();
+          dragGhost.style.left = `${ev.clientX}px`;
+          dragGhost.style.top = `${ev.clientY}px`;
+          const pt = clientToRoomPct(ev.clientX, ev.clientY);
+          if (pt) highlightNearbySlot(def.id, pt.xPct, pt.yPct, null);
+        }
+      };
+
+      const onUp = (ev) => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        guideLayer.querySelectorAll('.is-near').forEach(el => el.classList.remove('is-near'));
+
+        if (scrollingTray) return;
+
+        if (dragging) {
+          dragGhost.style.display = 'none';
+          const pt = clientToRoomPct(ev.clientX, ev.clientY);
+          if (pt && pt.inside) {
+            setPendingSticker(null);
+            addSticker(def.id, pt.xPct, pt.yPct);
+          }
+        } else {
+          SoundFX.playClick();
+          if (state.pendingStickerId === def.id) {
+            setPendingSticker(null);
+          } else {
+            setPendingSticker(def.id);
+          }
+        }
+      };
+
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function addSticker(stickerId, xPct, yPct) {
+      const def = getStickerDef(stickerId);
+      if (!def) return;
+      const uid = 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      const snapSlot = findMagneticSlot(stickerId, xPct, yPct, null);
+
+      const item = {
+        uid,
+        stickerId,
+        xPct: snapSlot ? snapSlot.x : Math.max(4, Math.min(96, safeNum(xPct, 50))),
+        yPct: snapSlot ? snapSlot.y : Math.max(4, Math.min(96, safeNum(yPct, 60))),
+        scale: snapSlot ? +(snapSlot.w / def.defaultScale).toFixed(3) : 1,
+        flipX: false,
+        skewX: 0,
+        skewY: 0,
+        rotate: 0,
+        zIndex: snapSlot ? snapSlot.z : (def.zIndex || ++state.nextZ),
+        snappedSlotKey: snapSlot ? snapSlot.slotKey : null,
+        freeMove: false,
+        locked: false
+      };
+
+      state.placed.push(item);
+      state.selectedUid = snapSlot ? null : uid;
+
+      if (snapSlot) {
+        SoundFX.playChime();
+        spawnSparkles(item.xPct, item.yPct, 10);
+      } else {
+        SoundFX.playPop();
+      }
+      saveState();
+      renderGuides();
+      renderTray();
+      renderPlacedStickers(uid);
+    }
+
+    function handlePlacedPointerDown(e, item, el) {
+      if (state.pendingStickerId) return;
+
+      e.stopPropagation();
+      e.preventDefault();
+      selectSticker(item.uid);
+      if (item.locked) {
+        SoundFX.playClick();
+        showToast('Layer is locked — tap Unlock to move it.');
+        return;
+      }
+      SoundFX.playPeel();
+
+      el.classList.add('is-dragging');
+      el.classList.remove('animate-bounce-drop');
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+
+      const def = getStickerDef(item.stickerId);
+      const rect = roomStage.getBoundingClientRect();
+      const startPX = e.clientX;
+      const startPY = e.clientY;
+      const startX = safeNum(item.xPct, 50);
+      const startY = safeNum(item.yPct, 60);
+      const skipMagnet = Boolean(item.freeMove || item.snappedSlotKey);
+      let dragged = false;
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startPX;
+        const dy = ev.clientY - startPY;
+        if (Math.hypot(dx, dy) > 3) dragged = true;
+        if (rect.width > 0 && rect.height > 0) {
+          item.xPct = Math.max(3, Math.min(97, startX + (dx / rect.width) * 100));
+          item.yPct = Math.max(3, Math.min(97, startY + (dy / rect.height) * 100));
+          el.style.left = `${item.xPct}%`;
+          el.style.top = `${item.yPct}%`;
+          if (!skipMagnet) {
+            highlightNearbySlot(item.stickerId, item.xPct, item.yPct, item.uid);
+          }
+        }
+      };
+
+      const onUp = (ev) => {
+        try { el.releasePointerCapture(ev.pointerId); } catch (err) { /* ignore */ }
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerup', onUp);
+        el.removeEventListener('pointercancel', onUp);
+        el.classList.remove('is-dragging');
+        guideLayer.querySelectorAll('.is-near').forEach(t => t.classList.remove('is-near'));
+
+        if (dragged) {
+          const snapSlot = skipMagnet ? null : findMagneticSlot(item.stickerId, item.xPct, item.yPct, item.uid);
+          if (snapSlot) {
+            item.xPct = snapSlot.x;
+            item.yPct = snapSlot.y;
+            item.zIndex = snapSlot.z;
+            if (def && def.defaultScale) item.scale = +(snapSlot.w / def.defaultScale).toFixed(3);
+            item.snappedSlotKey = snapSlot.slotKey;
+            state.selectedUid = null;
+            SoundFX.playChime();
+            spawnSparkles(item.xPct, item.yPct, 10);
+          } else {
+            // User intentionally moved a snapped or customized prop — keep exact custom spot & size
+            item.snappedSlotKey = null;
+            if (skipMagnet) item.freeMove = true;
+            SoundFX.playPop();
+          }
+          saveState();
+          renderGuides();
+          renderTray();
+          renderPlacedStickers(item.uid);
+        }
+      };
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onUp);
+      el.addEventListener('pointercancel', onUp);
+    }
+
+    /* =========================================================================
+     * 11. TOOLBAR, ANGLE DRAWER, MODES, PEEK & POSTCARD EXPORT
+     * ========================================================================= */
+    btnToggleAngle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      angleDrawer.classList.toggle('hidden');
+      btnToggleAngle.classList.toggle('bg-prismViolet/30');
+      btnToggleAngle.classList.toggle('text-white');
+      btnToggleAngle.classList.toggle('border-prismCyan/60');
+      SoundFX.playClick();
+    });
+
+    selectionToolbar.addEventListener('click', async (e) => {
+      const presetBtn = e.target.closest('button[data-preset]');
+      if (presetBtn && state.selectedUid) {
+        const item = state.placed.find(p => p.uid === state.selectedUid);
+        if (!item || item.locked) return;
+        const preset = presetBtn.dataset.preset;
+        if (preset === 'normal') { item.skewX = 0; item.skewY = 0; item.rotate = 0; }
+        else if (preset === 'left-wall') { item.flipX = false; item.skewX = 0; item.skewY = -12; item.rotate = 0; }
+        else if (preset === 'right-wall') { item.flipX = true; item.skewX = 0; item.skewY = 12; item.rotate = 0; }
+        else if (preset === 'floor') { item.skewX = -20; item.skewY = 10; item.rotate = 0; }
+        SoundFX.playClick();
+        saveState();
+        renderPlacedStickers();
+        return;
+      }
+
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || !state.selectedUid) return;
+      const idx = state.placed.findIndex(p => p.uid === state.selectedUid);
+      if (idx === -1) return;
+      const item = state.placed[idx];
+      const def = getStickerDef(item.stickerId);
+      const action = btn.dataset.action;
+
+      if (action === 'lock') {
+        item.locked = !item.locked;
+        SoundFX.playClick();
+        showToast(item.locked ? `${def ? def.name : 'Layer'} locked` : `${def ? def.name : 'Layer'} unlocked`);
+      } else if (action === 'scale-up') {
+        if (item.locked) return;
+        item.scale = Math.min(2.5, +(safeNum(item.scale, 1) + 0.1).toFixed(2));
+        item.freeMove = true;
+        SoundFX.playClick();
+      } else if (action === 'scale-down') {
+        if (item.locked) return;
+        item.scale = Math.max(0.4, +(safeNum(item.scale, 1) - 0.1).toFixed(2));
+        item.freeMove = true;
+        SoundFX.playClick();
+      } else if (action === 'flip') {
+        if (item.locked) return;
+        item.flipX = !item.flipX;
+        item.freeMove = true;
+        SoundFX.playClick();
+      } else if (action === 'reset-angle') {
+        if (item.locked) return;
+        item.skewX = 0; item.skewY = 0; item.rotate = 0;
+        SoundFX.playClick();
+      } else if (action === 'copy-config' && def) {
+        const finalW = +((def.defaultScale || 12) * safeNum(item.scale, 1)).toFixed(1);
+        const snippet = `{ x: ${+safeNum(item.xPct, 50).toFixed(1)}, y: ${+safeNum(item.yPct, 60).toFixed(1)}, w: ${finalW}, flip: ${Boolean(item.flipX)}, skewX: ${safeNum(item.skewX, 0)}, skewY: ${safeNum(item.skewY, 0)}, rotate: ${safeNum(item.rotate, 0)}, z: ${safeNum(item.zIndex, 30)} }`;
+        const ok = await copyTextSafely(snippet);
+        SoundFX.playPop();
+        showToast(ok ? `Copied ${def.name} config!` : 'Could not copy config.');
+        return;
+      } else if (action === 'forward') {
+        stepLayerZ(item, 1);
+        SoundFX.playClick();
+      } else if (action === 'backward') {
+        stepLayerZ(item, -1);
+        SoundFX.playClick();
+      } else if (action === 'duplicate') {
+        const copyUid = 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        state.placed.push({
+          ...item,
+          uid: copyUid,
+          xPct: Math.min(93, safeNum(item.xPct, 50) + 4),
+          yPct: Math.min(93, safeNum(item.yPct, 60) + 3),
+          zIndex: safeNum(item.zIndex, 30) + 1,
+          snappedSlotKey: null,
+          freeMove: true,
+          locked: false
+        });
+        state.selectedUid = copyUid;
+        SoundFX.playPop();
+      } else if (action === 'delete') {
+        state.placed.splice(idx, 1);
+        state.selectedUid = null;
+        SoundFX.playRemove();
+      }
+      saveState();
+      renderGuides();
+      renderTray();
+      renderPlacedStickers();
+    });
+
+    function bindPerspectiveSlider(slider, badge, prop) {
+      if (!slider || !badge) return;
+      slider.addEventListener('input', (e) => {
+        const sel = state.placed.find(p => p.uid === state.selectedUid);
+        if (!sel || sel.locked) return;
+        const val = safeNum(e.target.value, 0);
+        sel[prop] = val;
+        badge.textContent = `${val}°`;
+        const el = stickersLayer.querySelector(`[data-uid="${sel.uid}"]`);
+        if (el) el.style.transform = buildTransform(sel, true);
+        updatePresetHighlight(sel);
+        saveState();
+      });
+    }
+    bindPerspectiveSlider(skewYSlider, skewYBadge, 'skewY');
+    bindPerspectiveSlider(skewXSlider, skewXBadge, 'skewX');
+    bindPerspectiveSlider(rotateSlider, rotateBadge, 'rotate');
+
+    // Mode Switcher (keeps responsive mobile 3-column pill & desktop sizing synced)
+    function updateModeUI() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `mode-btn flex-1 lg:flex-none text-center px-2 lg:px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold leading-none transition cursor-pointer whitespace-nowrap truncate ${
+          active
+            ? 'prism-active border border-transparent'
+            : 'text-muted hover:text-ivory border border-transparent'
+        }`;
+      });
+      syncPeekSource();
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        if (state.mode === 'roman' || state.mode === 'salon') {
+          state.peekConcept = state.mode;
+        }
+        setPendingSticker(null);
+        SoundFX.playClick();
+        updateModeUI();
+        saveState();
+        renderGuides();
+        renderTray();
+        updateProgressAndToolbar();
+      });
+    });
+
+    // Free Mix subtle tray filter
+    freeFilterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      state.freeFilter = btn.dataset.filter;
+      SoundFX.playClick();
+      saveState();
+      renderTray();
+    });
+
+    // Peek Guide Toggle
+    function setPeekVisible(show) {
+      peekOverlay.classList.toggle('hidden', !show);
+      peekBanner.classList.toggle('hidden', !show);
+      syncPeekSource();
+    }
+    document.getElementById('btn-peek').addEventListener('click', () => {
+      setPeekVisible(peekOverlay.classList.contains('hidden'));
+      SoundFX.playClick();
+    });
+    document.getElementById('btn-peek-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPeekVisible(false);
+      SoundFX.playClick();
+    });
+    btnPeekSwitch.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.peekConcept = state.peekConcept === 'roman' ? 'salon' : 'roman';
+      syncPeekSource();
+      SoundFX.playClick();
+    });
+
+    // Sound Toggle (UI SFX + Ambient Weather Audio)
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('sound-on-icon').classList.toggle('hidden', !SoundFX.enabled);
+      document.getElementById('sound-off-icon').classList.toggle('hidden', SoundFX.enabled);
+      if (SoundFX.enabled) {
+        SoundFX.playClick();
+        SoundFX.updateAmbient(state.weather);
+      } else {
+        SoundFX.stopAmbient();
+      }
+    });
+
+    // =========================================================================
+    // LAYERED LOCK & LAYERS PANEL ENGINE
+    // =========================================================================
+    function stepLayerZ(item, dir) {
+      const curZ = safeNum(item.zIndex, 30);
+      if (dir > 0) {
+        const higher = state.placed
+          .filter(p => p.uid !== item.uid && safeNum(p.zIndex, 1) >= curZ)
+          .map(p => safeNum(p.zIndex, 1))
+          .sort((a, b) => a - b);
+        item.zIndex = higher.length ? higher[0] + 1 : curZ + 2;
+      } else {
+        const lower = state.placed
+          .filter(p => p.uid !== item.uid && safeNum(p.zIndex, 1) <= curZ)
+          .map(p => safeNum(p.zIndex, 1))
+          .sort((a, b) => b - a);
+        item.zIndex = Math.max(1, lower.length ? lower[0] - 1 : curZ - 2);
+      }
+    }
+
+    function renderLayersPanel() {
+      if (!layersList) return;
+      layersCountPill.textContent = state.placed.length;
+      if (layersPanel.classList.contains('hidden')) return;
+
+      const sorted = [...state.placed].sort((a, b) => safeNum(b.zIndex, 1) - safeNum(a.zIndex, 1));
+      layersList.innerHTML = '';
+
+      if (!sorted.length) {
+        layersList.innerHTML = '<div class="py-6 text-center text-xs text-muted">No props placed yet.</div>';
+        return;
+      }
+
+      sorted.forEach(item => {
+        const def = getStickerDef(item.stickerId);
+        if (!def) return;
+        const isSel = item.uid === state.selectedUid;
+        const row = document.createElement('div');
+        row.className = `flex items-center gap-2 px-2 py-1.5 rounded-xl border transition cursor-pointer ${
+          isSel ? 'bg-gold/15 border-gold/55' : 'bg-panelSoft/80 border-line/70 hover:border-white/15'
+        }`;
+
+        const thumb = document.createElement('img');
+        thumb.src = def.src;
+        thumb.alt = def.name;
+        thumb.className = 'w-7 h-7 object-contain shrink-0';
+        thumb.onerror = () => { thumb.src = createFallbackSVG(def.name, def.src); };
+
+        const name = document.createElement('span');
+        name.className = `flex-1 text-[11px] font-medium truncate ${item.locked ? 'text-white/90' : 'text-ivory'}`;
+        name.textContent = def.name;
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
+
+        const mkBtn = (label, title, onClick, extraCls = '') => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = title;
+          b.textContent = label;
+          b.className = `w-6 h-6 rounded-lg bg-obsidian/80 hover:bg-panelHover border border-line text-[11px] flex items-center justify-center cursor-pointer transition ${extraCls}`;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onClick();
+          });
+          return b;
+        };
+
+        controls.appendChild(mkBtn('↑', 'Bring Forward', () => {
+          stepLayerZ(item, 1);
+          SoundFX.playClick();
+          saveState();
+          renderPlacedStickers();
+        }));
+        controls.appendChild(mkBtn('↓', 'Send Backward', () => {
+          stepLayerZ(item, -1);
+          SoundFX.playClick();
+          saveState();
+          renderPlacedStickers();
+        }));
+        controls.appendChild(mkBtn(item.locked ? '🔒' : '🔓', item.locked ? 'Unlock Layer' : 'Lock Layer', () => {
+          item.locked = !item.locked;
+          SoundFX.playClick();
+          saveState();
+          renderPlacedStickers();
+        }, item.locked ? 'border-prismCyan/60 bg-prismViolet/30' : ''));
+        controls.appendChild(mkBtn('✕', 'Remove Layer', () => {
+          const i = state.placed.findIndex(p => p.uid === item.uid);
+          if (i !== -1) state.placed.splice(i, 1);
+          if (state.selectedUid === item.uid) state.selectedUid = null;
+          SoundFX.playRemove();
+          saveState();
+          renderGuides();
+          renderTray();
+          renderPlacedStickers();
+        }, 'text-crimson hover:bg-crimson/20'));
+
+        row.appendChild(thumb);
+        row.appendChild(name);
+        row.appendChild(controls);
+
+        row.addEventListener('click', () => {
+          SoundFX.playClick();
+          selectSticker(item.uid);
+        });
+
+        layersList.appendChild(row);
+      });
+    }
+
+    btnLayers.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = layersPanel.classList.contains('hidden');
+      layersPanel.classList.toggle('hidden', !willOpen);
+      btnLayers.classList.toggle('bg-prismViolet/30', willOpen);
+      btnLayers.classList.toggle('border-prismCyan/60', willOpen);
+      if (willOpen) {
+        positionLayersPanel();
+        renderLayersPanel();
+      }
+      SoundFX.playClick();
+    });
+
+    document.getElementById('btn-layers-close').addEventListener('click', () => {
+      layersPanel.classList.add('hidden');
+      btnLayers.classList.remove('bg-prismViolet/30', 'border-prismCyan/60');
+      SoundFX.playClick();
+    });
+
+    document.getElementById('btn-unlock-all').addEventListener('click', () => {
+      let changed = 0;
+      state.placed.forEach(p => { if (p.locked) { p.locked = false; changed++; } });
+      SoundFX.playClick();
+      saveState();
+      renderPlacedStickers();
+      showToast(changed ? `Unlocked ${changed} layer${changed === 1 ? '' : 's'}.` : 'All layers are already unlocked.');
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => { resetModal.classList.remove('hidden'); SoundFX.playClick(); });
+    document.getElementById('modal-cancel').addEventListener('click', () => { resetModal.classList.add('hidden'); SoundFX.playClick(); });
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      state.placed = [];
+      state.selectedUid = null;
+      state.celebrated = { roman: false, salon: false };
+      setPendingSticker(null);
+      saveState();
+      renderGuides();
+      renderTray();
+      renderPlacedStickers();
+      resetModal.classList.add('hidden');
+      SoundFX.playRemove();
+      showToast('Room cleared — ready to decorate again!');
+    });
+
+    // Draw high-resolution Room 05 weather scene onto exported poster canvas
+    function drawPostcardWeatherScene(ctx, x, y, w, h, weatherKey) {
+      const wMeta = WEATHERS[weatherKey] || WEATHERS.sunshine;
+
+      ctx.fillStyle = wMeta.tint;
+      ctx.fillRect(x, y, w, h);
+
+      if (weatherKey === 'sunshine') {
+        const grad = ctx.createLinearGradient(x, y, x + w * 0.72, y + h * 0.78);
+        grad.addColorStop(0, 'rgba(255, 232, 163, 0.46)');
+        grad.addColorStop(0.45, 'rgba(255, 224, 140, 0.18)');
+        grad.addColorStop(1, 'rgba(255, 240, 200, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, w, h);
+
+        for (let i = 0; i < 36; i++) {
+          const mx = x + Math.random() * w * 0.75;
+          const my = y + Math.random() * h * 0.75;
+          const mr = 3 + Math.random() * 5.5;
+          ctx.beginPath();
+          ctx.arc(mx, my, mr, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 248, 212, ${0.35 + Math.random() * 0.45})`;
+          ctx.fill();
+        }
+      } else if (weatherKey === 'raining' || weatherKey === 'thundering') {
+        if (weatherKey === 'thundering') {
+          const flashGrad = ctx.createRadialGradient(x + w * 0.78, y + h * 0.14, 20, x + w * 0.78, y + h * 0.14, w * 0.55);
+          flashGrad.addColorStop(0, 'rgba(235, 244, 255, 0.34)');
+          flashGrad.addColorStop(1, 'rgba(235, 244, 255, 0)');
+          ctx.fillStyle = flashGrad;
+          ctx.fillRect(x, y, w, h);
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 250, 255, 0.72)';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x + w * 0.80, y + h * 0.04);
+          ctx.lineTo(x + w * 0.76, y + h * 0.16);
+          ctx.lineTo(x + w * 0.81, y + h * 0.18);
+          ctx.lineTo(x + w * 0.74, y + h * 0.31);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const count = weatherKey === 'thundering' ? 170 : 105;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = weatherKey === 'thundering' ? 2.8 : 2.1;
+        for (let i = 0; i < count; i++) {
+          const rx = x + Math.random() * w * 1.15;
+          const ry = y + Math.random() * h;
+          const rLen = weatherKey === 'thundering' ? 32 + Math.random() * 26 : 22 + Math.random() * 18;
+          ctx.strokeStyle = weatherKey === 'thundering'
+            ? `rgba(218, 232, 250, ${0.28 + Math.random() * 0.36})`
+            : `rgba(230, 244, 255, ${0.28 + Math.random() * 0.36})`;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - rLen * 0.35, ry + rLen);
+          ctx.stroke();
+        }
+      } else if (weatherKey === 'windy') {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 10; i++) {
+          const wx = x + Math.random() * (w - 200);
+          const wy = y + 60 + Math.random() * (h - 120);
+          const len = 110 + Math.random() * 130;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.quadraticCurveTo(wx + len * 0.5, wy - 18, wx + len, wy);
+          ctx.stroke();
+        }
+
+        const leafColors = ['#F0C97D', '#A8C3B4', '#F4B8A1', '#E8DDD0'];
+        for (let i = 0; i < 24; i++) {
+          const lx = x + Math.random() * w;
+          const ly = y + Math.random() * h;
+          const lSize = 9 + Math.random() * 8;
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(Math.random() * Math.PI * 2);
+          ctx.fillStyle = leafColors[i % leafColors.length];
+          ctx.beginPath();
+          ctx.ellipse(0, 0, lSize, lSize * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    function loadImg(src) {
+      return new Promise((res, rej) => {
+        const i = new Image();
+        i.crossOrigin = 'anonymous';
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = src;
+      });
+    }
+
+    // Poster Studio Modal Logic (Live Add Text + Gallery Frame On/Off)
+    const postcardModal = document.getElementById('postcard-modal');
+    const postcardPreviewImg = document.getElementById('postcard-preview-img');
+    const btnPostcardShare = document.getElementById('btn-postcard-share');
+    const btnPostcardDownload = document.getElementById('btn-postcard-download');
+    const posterFrameToggle = document.getElementById('poster-frame-toggle');
+    const frameStatusLabel = document.getElementById('frame-status-label');
+    const posterTitleInput = document.getElementById('poster-title-input');
+    const posterSubtitleInput = document.getElementById('poster-subtitle-input');
+    let currentPostcard = { dataUrl: '', file: null, filename: 'isocozy-room08-poster.png', label: '' };
+    let posterDebounceTimer = null;
+
+    async function renderPosterPreview() {
+      const wMeta = WEATHERS[state.weather] || WEATHERS.sunshine;
+      const frameOn = Boolean(state.posterFrame);
+      const customTitle = (state.posterTitle || '').trim();
+      const customSubtitle = (state.posterSubtitle || '').trim();
+
+      try {
+        const CW = 1600;
+        const CH = frameOn ? 1860 : 1600;
+        const pad = frameOn ? 68 : 0;
+        const RW = CW - pad * 2;
+        const RH = RW;
+
+        const c = document.createElement('canvas');
+        c.width = CW;
+        c.height = CH;
+        const ctx = c.getContext('2d');
+
+        if (frameOn) {
+          // Museum Gallery Dark Obsidian Frame with Iridescent Prism Trim
+          ctx.fillStyle = '#07070D';
+          ctx.fillRect(0, 0, CW, CH);
+
+          const prismGrad = ctx.createLinearGradient(0, 0, CW, CH);
+          prismGrad.addColorStop(0, '#22D3EE');
+          prismGrad.addColorStop(0.5, '#8B5CF6');
+          prismGrad.addColorStop(1, '#FF7A45');
+
+          ctx.strokeStyle = prismGrad;
+          ctx.lineWidth = 3.5;
+          ctx.strokeRect(24, 24, CW - 48, CH - 48);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(36, 36, CW - 72, CH - 72);
+        }
+
+        // Clip & draw room + placed props + weather scene
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad, pad, RW, RH);
+        ctx.clip();
+
+        ctx.fillStyle = '#D9D8D4';
+        ctx.fillRect(pad, pad, RW, RH);
+
+        try {
+          const bg = await loadImg(ROOM_CONFIG.emptyRoom);
+          ctx.drawImage(bg, pad, pad, RW, RH);
+        } catch { /* ignore if missing */ }
+
+        const sorted = [...state.placed].sort((a, b) => safeNum(a.zIndex, 1) - safeNum(b.zIndex, 1));
+        for (const item of sorted) {
+          const def = getStickerDef(item.stickerId);
+          if (!def) continue;
+          try {
+            const img = await loadImg(def.src);
+            const xPct = safeNum(item.xPct, 50);
+            const yPct = safeNum(item.yPct, 60);
+            const scale = safeNum(item.scale, 1);
+            const sxRad = (safeNum(item.skewX, 0) * Math.PI) / 180;
+            const syRad = (safeNum(item.skewY, 0) * Math.PI) / 180;
+            const rotRad = (safeNum(item.rotate, 0) * Math.PI) / 180;
+            const drawW = RW * (((def.defaultScale || 12) * scale) / 100);
+            const drawH = (img.naturalWidth && img.naturalHeight)
+              ? drawW * (img.naturalHeight / img.naturalWidth)
+              : drawW;
+
+            ctx.save();
+            ctx.translate(pad + RW * (xPct / 100), pad + RH * (yPct / 100));
+            const tanY = Number.isFinite(Math.tan(syRad)) ? Math.tan(syRad) : 0;
+            const tanX = Number.isFinite(Math.tan(sxRad)) ? Math.tan(sxRad) : 0;
+            if (tanX !== 0 || tanY !== 0) ctx.transform(1, tanY, tanX, 1, 0, 0);
+            if (rotRad !== 0) ctx.rotate(rotRad);
+            if (item.flipX) ctx.scale(-1, 1);
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 6;
+            ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+            ctx.restore();
+          } catch { /* skip broken */ }
+        }
+
+        drawPostcardWeatherScene(ctx, pad, pad, RW, RH, state.weather);
+
+        // If Gallery Frame is OFF but user entered custom text, draw an elegant floating bottom overlay
+        if (!frameOn && (customTitle || customSubtitle)) {
+          const gradH = customTitle && customSubtitle ? 230 : 165;
+          const grad = ctx.createLinearGradient(0, CH - gradH, 0, CH);
+          grad.addColorStop(0, 'rgba(13, 14, 17, 0)');
+          grad.addColorStop(0.45, 'rgba(13, 14, 17, 0.65)');
+          grad.addColorStop(1, 'rgba(13, 14, 17, 0.88)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, CH - gradH, CW, gradH);
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (customTitle && customSubtitle) {
+            ctx.fillStyle = '#F2F4FB';
+            ctx.font = '700 44px Cinzel, Georgia, serif';
+            ctx.fillText(customTitle, CW / 2, CH - 106, CW - 120);
+            ctx.fillStyle = '#F3EDE2';
+            ctx.font = '500 24px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(customSubtitle, CW / 2, CH - 52, CW - 140);
+          } else if (customTitle) {
+            ctx.fillStyle = '#F2F4FB';
+            ctx.font = '700 44px Cinzel, Georgia, serif';
+            ctx.fillText(customTitle, CW / 2, CH - 72, CW - 120);
+          } else {
+            ctx.fillStyle = '#F3EDE2';
+            ctx.font = '500 28px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(customSubtitle, CW / 2, CH - 68, CW - 140);
+          }
+        }
+        ctx.restore();
+
+        if (frameOn) {
+          // Crisp violet inner artwork frame
+          ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(pad, pad, RW, RH);
+
+          // Weather Postage Stamp in top-right corner
+          ctx.save();
+          ctx.fillStyle = 'rgba(13, 14, 17, 0.90)';
+          ctx.strokeStyle = '#22D3EE';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 5]);
+          ctx.fillRect(CW - pad - 126, pad + 18, 108, 114);
+          ctx.strokeRect(CW - pad - 126, pad + 18, 108, 114);
+          ctx.setLineDash([]);
+          ctx.font = '44px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(wMeta.icon, CW - pad - 72, pad + 66);
+          ctx.fillStyle = '#F2F4FB';
+          ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+          ctx.fillText(wMeta.label.toUpperCase(), CW - pad - 72, pad + 112);
+          ctx.restore();
+
+          // Gallery Plaque Bottom Typography
+          const footerTop = pad + RH;
+          const footerMid = footerTop + (CH - footerTop) / 2;
+          const dateStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+          const defaultTitle = state.mode === 'free' ? 'Rome Atelier' : ROOM_CONFIG.concepts[state.mode].title;
+          const finalTitle = customTitle || `IsoCozy · ${defaultTitle}`;
+          const finalSub = customSubtitle || `${wMeta.label}  •  ${dateStr}`;
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#F2F4FB';
+          ctx.font = '700 42px Cinzel, Georgia, serif';
+          ctx.fillText(finalTitle, CW / 2, footerMid - 28, CW - 160);
+
+          ctx.fillStyle = '#949AB0';
+          ctx.font = '500 23px Plus Jakarta Sans, sans-serif';
+          ctx.fillText(finalSub, CW / 2, footerMid + 28, CW - 180);
+        }
+
+        const filename = `isocozy-room08-${state.weather}${frameOn ? '-framed' : ''}.png`;
+        const dataUrl = c.toDataURL('image/png');
+        const blob = await new Promise(resolve => c.toBlob(resolve, 'image/png'));
+        let file = null;
+        try {
+          if (blob) file = new File([blob], filename, { type: 'image/png' });
+        } catch { /* fallback */ }
+
+        currentPostcard = { dataUrl, file, filename, label: wMeta.label };
+        postcardPreviewImg.src = dataUrl;
+
+        let canShareFile = false;
+        try {
+          canShareFile = Boolean(
+            file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })
+          );
+        } catch {
+          canShareFile = false;
+        }
+        btnPostcardShare.classList.toggle('hidden', !canShareFile);
+      } catch {
+        showToast('Could not export poster (open via local server or GitHub Pages).');
+      }
+    }
+
+    document.getElementById('btn-download').addEventListener('click', async () => {
+      SoundFX.playClick();
+      const defaultTitle = state.mode === 'free' ? 'IsoCozy · Rome Atelier' : `IsoCozy · ${ROOM_CONFIG.concepts[state.mode].title}`;
+      if (!posterTitleInput.value && !state.posterTitle) {
+        posterTitleInput.value = defaultTitle;
+        state.posterTitle = defaultTitle;
+      }
+      posterFrameToggle.checked = state.posterFrame;
+      frameStatusLabel.textContent = state.posterFrame ? 'ON' : 'OFF';
+      postcardModal.classList.remove('hidden');
+      await renderPosterPreview();
+      SoundFX.playPop();
+    });
+
+    posterFrameToggle.addEventListener('change', () => {
+      state.posterFrame = posterFrameToggle.checked;
+      frameStatusLabel.textContent = state.posterFrame ? 'ON' : 'OFF';
+      SoundFX.playClick();
+      renderPosterPreview();
+    });
+
+    function schedulePosterRedraw() {
+      state.posterTitle = posterTitleInput.value;
+      state.posterSubtitle = posterSubtitleInput.value;
+      clearTimeout(posterDebounceTimer);
+      posterDebounceTimer = setTimeout(renderPosterPreview, 180);
+    }
+    posterTitleInput.addEventListener('input', schedulePosterRedraw);
+    posterSubtitleInput.addEventListener('input', schedulePosterRedraw);
+
+    document.getElementById('btn-postcard-close').addEventListener('click', () => {
+      postcardModal.classList.add('hidden');
+      SoundFX.playClick();
+    });
+
+    postcardModal.addEventListener('click', (e) => {
+      if (e.target === postcardModal) postcardModal.classList.add('hidden');
+    });
+
+    btnPostcardShare.addEventListener('click', async () => {
+      if (!currentPostcard.file) return;
+      try {
+        await navigator.share({
+          files: [currentPostcard.file],
+          title: state.posterTitle || 'IsoCozy · Room 08 Rome Atelier Poster'
+        });
+        showToast('Poster shared!');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('Long-press the poster image to save to Photos.');
+        }
+      }
+    });
+
+    btnPostcardDownload.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = currentPostcard.filename;
+      a.href = currentPostcard.dataUrl;
+      a.click();
+      SoundFX.playPop();
+      showToast(`${currentPostcard.label} poster downloaded!`);
+    });
+
+    // Keyboard delete & escape shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedUid) {
+        const idx = state.placed.findIndex(p => p.uid === state.selectedUid);
+        if (idx !== -1) {
+          e.preventDefault();
+          state.placed.splice(idx, 1);
+          state.selectedUid = null;
+          SoundFX.playRemove();
+          saveState();
+          renderGuides();
+          renderTray();
+          renderPlacedStickers();
+        }
+      } else if (e.key.toLowerCase() === 'l' && state.selectedUid) {
+        const sel = state.placed.find(p => p.uid === state.selectedUid);
+        if (sel) {
+          sel.locked = !sel.locked;
+          SoundFX.playClick();
+          saveState();
+          renderPlacedStickers();
+          showToast(sel.locked ? 'Layer locked' : 'Layer unlocked');
+        }
+      } else if (e.key === 'Escape') {
+        setPendingSticker(null);
+        selectSticker(null);
+        setPeekVisible(false);
+        layersPanel.classList.add('hidden');
+        btnLayers.classList.remove('bg-prismViolet/30', 'border-prismCyan/60');
+        conceptLightbox.classList.add('hidden');
+        postcardModal.classList.add('hidden');
+      }
+    });
+
+    // Concept Art Inspiration Gallery & Lightbox Logic
+    const conceptLightbox = document.getElementById('concept-lightbox');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const btnLightboxTry = document.getElementById('btn-lightbox-try');
+    let activeLightboxConcept = 'roman';
+
+    const CONCEPT_NOTES = {
+      roman: 'Classical Roman Luxury — sunlit marble niches, tufted beige seating & bronze brazier.',
+      salon: "Antique Collector's Salon — emerald & burgundy velvet, scholar's desk & baroque curios."
+    };
+
+    function switchModeAndScrollTop(modeKey) {
+      if (!['free', 'roman', 'salon'].includes(modeKey)) return;
+      state.mode = modeKey;
+      if (modeKey === 'roman' || modeKey === 'salon') {
+        state.peekConcept = modeKey;
+      } else {
+        state.freeFilter = 'all';
+      }
+      setPendingSticker(null);
+      SoundFX.playClick();
+      updateModeUI();
+      saveState();
+      renderGuides();
+      renderTray();
+      updateProgressAndToolbar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const label = modeKey === 'free' ? 'Free Mix — blend any props you like!' : `${ROOM_CONFIG.concepts[modeKey].title} Guided Mode ready!`;
+      showToast(label);
+    }
+
+    function openConceptLightbox(conceptKey) {
+      const meta = ROOM_CONFIG.concepts[conceptKey];
+      if (!meta) return;
+      activeLightboxConcept = conceptKey;
+      lightboxTitle.textContent = meta.title;
+      lightboxImg.src = meta.image;
+      lightboxDesc.textContent = CONCEPT_NOTES[conceptKey] || '';
+      btnLightboxTry.textContent = `Try ${meta.title} ↑`;
+      conceptLightbox.classList.remove('hidden');
+      SoundFX.playClick();
+    }
+
+    document.querySelectorAll('[data-open-concept]').forEach(el => {
+      el.addEventListener('click', () => openConceptLightbox(el.dataset.openConcept));
+    });
+
+    document.querySelectorAll('[data-try-mode]').forEach(el => {
+      el.addEventListener('click', () => switchModeAndScrollTop(el.dataset.tryMode));
+    });
+
+    document.getElementById('btn-lightbox-close').addEventListener('click', () => {
+      conceptLightbox.classList.add('hidden');
+      SoundFX.playClick();
+    });
+
+    conceptLightbox.addEventListener('click', (e) => {
+      if (e.target === conceptLightbox) conceptLightbox.classList.add('hidden');
+    });
+
+    btnLightboxTry.addEventListener('click', () => {
+      conceptLightbox.classList.add('hidden');
+      switchModeAndScrollTop(activeLightboxConcept);
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateModeUI();
+      renderBackground();
+      renderGuides();
+      renderTray();
+      renderPlacedStickers();
+      applyWeather(state.weather, false);
+      applyZoomTransform(false);
+      animateWeather();
+    });
+  </script>
+  <script data-goatcounter="https://cozyprojects.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
