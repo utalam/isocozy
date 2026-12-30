@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D0E11" />
+
+  <title>IsoCozy — Calm Isometric Decorating Spaces</title>
+  <meta
+    name="description"
+    content="Decorate seven cozy 3D isometric miniature diorama rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
+  />
+
+  <meta name="google-site-verification" content="nV3PZ8-E_8jY90Hf4cZ7KZsAOR1TBPy-EcgTv7g8FtE" />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utalam.github.io/isocozy/" />
+  <meta property="og:title" content="IsoCozy" />
+  <meta
+    property="og:description"
+    content="Quiet miniature rooms to decorate at your own pace. Free, zero-login browser play."
+  />
+  <meta property="og:image" content="https://utalam.github.io/isocozy/sticker-room07.png" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IsoCozy" />
+  <meta
+    name="twitter:description"
+    content="Seven cozy 3D isometric rooms to decorate right in your browser."
+  />
+  <meta name="twitter:image" content="https://utalam.github.io/isocozy/sticker-room07.png" />
+
+  <!-- Tiny Inline Amber Favicon (prevents /favicon.ico 404s) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0E11'/%3E%3Ccircle cx='15' cy='17' r='8' fill='%23F5A623'/%3E%3Ccircle cx='22' cy='10' r='2.3' fill='%23FFE0A3'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts: Condensed Display + Warm Sans + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "IsoCozy",
+      "url": "https://utalam.github.io/isocozy/",
+      "description": "A collection of seven browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
+    }
+  </script>
+
+  <style>
+    /* ===========================
+       1. DESIGN TOKENS
+       =========================== */
+    :root {
+      --bg-base: #0d0e11;
+      --bg-elevated: rgba(24, 26, 32, 0.82);
+      --bg-card: rgba(22, 24, 30, 0.78);
+      --bg-card-hover: rgba(29, 31, 39, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-amber: rgba(245, 166, 35, 0.44);
+      --border-amber-soft: rgba(245, 166, 35, 0.24);
+
+      --amber: #f5a623;
+      --amber-bright: #ffbe4d;
+      --amber-deep: #d9820e;
+      --amber-glow: rgba(245, 166, 35, 0.16);
+      --amber-ink: #171209;
+
+      --text-primary: #f6f4ef;
+      --text-secondary: #a9abb3;
+      --text-muted: #7e818c;
+
+      --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 10px;
+      --max-width: 1120px;
+      --header-h: 68px;
+    }
+
+    /* ===========================
+       2. RESET & BASE
+       =========================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Architectural midnight grid + subtle amber atmospheric glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle 540px at 78% 22%, rgba(245, 166, 35, 0.11), transparent 70%),
+        radial-gradient(circle 460px at 14% 10%, rgba(245, 166, 35, 0.07), transparent 68%),
+        radial-gradient(circle 520px at 20% 84%, rgba(245, 166, 35, 0.05), transparent 72%);
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* ===========================
+       3. HEADER / NAVIGATION
+       =========================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(13, 14, 17, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.55));
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .site-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--amber-bright);
+      outline: none;
+    }
+
+    /* ===========================
+       4. MAIN & ROOMS GALLERY
+       =========================== */
+    main {
+      padding-block: 36px 72px;
+    }
+
+    .rooms-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* --- Tier 1: Primary Featured Spotlight Card --- */
+    .spotlight-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 24px;
+      padding: 40px 44px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(28, 28, 33, 0.9) 0%, rgba(19, 20, 24, 0.86) 100%);
+      border: 1px solid var(--border-amber);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(245, 166, 35, 0.08),
+        inset 0 1px 0 rgba(255, 224, 163, 0.12),
+        inset 0 0 90px rgba(245, 166, 35, 0.055);
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      --mx: 76%;
+      --my: 50%;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mx) var(--my),
+        rgba(245, 166, 35, 0.16),
+        transparent 68%
+      );
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 190, 77, 0.68);
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.58),
+        0 0 38px rgba(245, 166, 35, 0.14),
+        inset 0 1px 0 rgba(255, 224, 163, 0.18),
+        inset 0 0 96px rgba(245, 166, 35, 0.08);
+    }
+
+    .spotlight-card:focus-visible,
+    .flagship-card:focus-visible,
+    .bento-card:focus-visible {
+      outline: 2px solid var(--amber-bright);
+      outline-offset: 3px;
+    }
+
+    .spotlight-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffbe4d 0%, #f5a623 100%);
+      color: var(--amber-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(245, 166, 35, 0.32);
+    }
+
+    .room-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .spotlight-title {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 4.9vw, 3.95rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+      color: var(--text-primary);
+      text-wrap: balance;
+      max-width: 15ch;
+    }
+
+    .spotlight-desc {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 40ch;
+    }
+
+    .btn-amber {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ffbe4d 0%, #f5a623 65%, #e28d14 100%);
+      color: var(--amber-ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow:
+        0 8px 24px rgba(245, 166, 35, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-amber svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .spotlight-card:hover .btn-amber,
+    .flagship-card:hover .btn-amber,
+    .bento-card:hover .btn-amber {
+      filter: brightness(1.06);
+      box-shadow:
+        0 10px 28px rgba(245, 166, 35, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.46);
+    }
+
+    .btn-amber--compact {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      gap: 7px;
+      border-radius: 8px;
+    }
+
+    .btn-amber--compact svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .spotlight-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      min-width: 0;
+    }
+
+    .spotlight-visual::before {
+      content: "";
+      position: absolute;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.22) 0%, transparent 68%);
+      filter: blur(18px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Portrait-friendly hero image sizing */
+    .spotlight-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 455px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.56));
+      transform: translate3d(0, 0, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    /* --- Grid Group Label --- */
+    .grid-group-label {
+      margin: 12px 0 -4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.9;
+    }
+
+    /* --- Tier 2: 2-Column Flagship Collector Row --- */
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .flagship-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px 30px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-amber-soft);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 224, 163, 0.06);
+      overflow: hidden;
+      transition:
+        transform 0.26s ease,
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .flagship-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at 50% 24%,
+        rgba(245, 166, 35, 0.12),
+        transparent 68%
+      );
+      pointer-events: none;
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
+    }
+
+    .flagship-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-amber);
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(245, 166, 35, 0.11),
+        inset 0 1px 0 rgba(255, 224, 163, 0.12);
+    }
+
+    .flagship-card:hover::before {
+      opacity: 1;
+    }
+
+    .flagship-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 230px;
+    }
+
+    .flagship-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.52));
+      transition: transform 0.28s ease;
+    }
+
+    .flagship-card:hover .flagship-img {
+      transform: translateY(-4px) scale(1.035);
+    }
+
+    .flagship-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .flagship-copy .room-tag {
+      font-size: 0.74rem;
+      margin-bottom: 6px;
+    }
+
+    .flagship-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--text-primary);
+    }
+
+    .flagship-desc {
+      margin: 0 0 20px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .flagship-copy .btn-amber {
+      margin-top: auto;
+    }
+
+    /* --- Tier 3: 2x2 Classic Bento Grid --- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 22px 24px 28px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      overflow: hidden;
+      transition:
+        transform 0.24s ease,
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    /* Auto-stretch final card when non-featured room count is odd */
+    .bento-card--wide {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      padding: 28px 36px;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at 84% 55%,
+        rgba(245, 166, 35, 0.11),
+        transparent 70%
+      );
+      pointer-events: none;
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-amber);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(245, 166, 35, 0.1),
+        inset 0 1px 0 rgba(255, 224, 163, 0.1);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .bento-copy .room-tag {
+      font-size: 0.73rem;
+      margin-bottom: 6px;
+    }
+
+    .bento-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .bento-subtitle {
+      margin: 0 0 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .bento-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .bento-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.48));
+      transition: transform 0.28s ease;
+    }
+
+    .bento-card:hover .bento-img {
+      transform: translateY(-4px) scale(1.045);
+    }
+
+
+    /* ===========================
+       6. CONTACT / SOCIAL SECTION
+       =========================== */
+    .contact-section {
+      margin-top: 72px;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 32px 36px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(125deg, rgba(25, 27, 33, 0.92) 0%, rgba(19, 20, 25, 0.86) 100%);
+      border: 1px solid var(--border-amber-soft);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 224, 163, 0.08);
+    }
+
+    .contact-copy {
+      max-width: 440px;
+    }
+
+    .contact-copy h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .contact-copy p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .social-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--amber);
+    }
+
+    .social-pill:hover,
+    .social-pill:focus-visible {
+      background: rgba(245, 166, 35, 0.13);
+      border-color: var(--border-amber);
+      color: var(--amber-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* ===========================
+       7. FOOTER
+       =========================== */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.065);
+      padding-block: 24px 36px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-meta a:hover {
+      color: var(--amber-bright);
+    }
+
+    /* ===========================
+       8. RESPONSIVE BREAKPOINTS
+       =========================== */
+    @media (max-width: 960px) {
+      .spotlight-card {
+        padding: 32px;
+      }
+
+      .flagship-card {
+        padding: 24px;
+      }
+
+      .flagship-visual {
+        height: 200px;
+      }
+
+      .bento-card {
+        grid-template-columns: minmax(0, 1fr) 136px;
+        padding: 20px 18px 20px 22px;
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .brand {
+        font-size: 1.22rem;
+        gap: 8px;
+      }
+
+      .site-nav {
+        gap: 16px;
+      }
+
+      .site-nav a {
+        font-size: 0.84rem;
+      }
+
+      main {
+        padding-block: 20px 56px;
+      }
+
+      .spotlight-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 24px 22px 26px;
+        text-align: left;
+      }
+
+      .spotlight-visual {
+        order: -1;
+      }
+
+      .spotlight-img {
+        max-height: 320px;
+      }
+
+      .spotlight-title {
+        max-width: none;
+        font-size: clamp(2.25rem, 9.5vw, 3rem);
+      }
+
+      .spotlight-desc {
+        margin-bottom: 20px;
+        font-size: 0.94rem;
+      }
+
+      .spotlight-copy .btn-amber {
+        width: 100%;
+      }
+
+      .grid-group-label {
+        margin-top: 8px;
+      }
+
+      .flagship-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .flagship-card {
+        padding: 22px 20px 24px;
+        gap: 16px;
+      }
+
+      .flagship-visual {
+        height: 195px;
+      }
+
+      .flagship-copy .btn-amber {
+        width: 100%;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .bento-card,
+      .bento-card--wide {
+        grid-column: auto;
+        grid-template-columns: minmax(0, 1fr) 128px;
+        padding: 18px 14px 18px 20px;
+        gap: 12px;
+      }
+
+      .contact-section {
+        margin-top: 52px;
+      }
+
+      .contact-panel {
+        padding: 24px 20px;
+        gap: 20px;
+      }
+
+      .social-links {
+        width: 100%;
+      }
+
+      .social-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .bento-card,
+      .bento-card--wide {
+        grid-template-columns: minmax(0, 1fr) 108px;
+      }
+
+      .bento-subtitle {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .spotlight-card,
+      .spotlight-img,
+      .flagship-card,
+      .flagship-img,
+      .bento-card,
+      .bento-img,
+      .btn-amber,
+      .social-pill {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="IsoCozy home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbGrad" x1="4" y1="6" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFD98A" />
+              <stop offset="55%" stop-color="#F5A623" />
+              <stop offset="100%" stop-color="#C96F0A" />
+            </linearGradient>
+          </defs>
+          <circle cx="13" cy="15.5" r="8.5" fill="url(#orbGrad)" />
+          <circle cx="20.5" cy="7.5" r="2.2" fill="#FFE7B3" />
+          <circle cx="24" cy="11.5" r="1.2" fill="#F5A623" />
+        </svg>
+        <span>IsoCozy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#rooms">Rooms</a>
+        <a href="story.html">Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero + 2-Column Collector Dioramas Row + Classic 2x2 Grid -->
+    <section id="rooms" class="rooms-section" aria-label="Sticker Rooms">
+      <div id="spotlightMount"></div>
+      <div id="flagshipLabel" class="grid-group-label" hidden>Collector Dioramas</div>
+      <div id="flagshipMount" class="flagship-grid"></div>
+      <div id="classicLabel" class="grid-group-label" hidden>Classic Rooms</div>
+      <div id="bentoMount" class="bento-grid"></div>
+    </section>
+
+    <!-- Contact / Social -->
+    <section id="contact" class="contact-section" aria-labelledby="contactHeading">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <div class="section-eyebrow">Contact &amp; Drops</div>
+          <h2 id="contactHeading">Follow Along for New Rooms</h2>
+          <p>More miniature spaces are on the way. Watch room builds, share your postcards, or send a note anytime.</p>
+        </div>
+
+        <div id="socialLinks" class="social-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 IsoCozy · Made for quiet breaks and tactile creativity</span>
+      <span class="footer-meta">
+        <span id="roomCountLabel">7 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    /* ==============================================================
+       SITE CONFIG — Edit imageFolder or add optional links anytime
+       ============================================================== */
+    const SITE_CONFIG = {
+      // Leave "" if sticker-room01.png..07.png sit next to index.html.
+      // Or set "images/" if you put all PNGs inside an images folder.
+      imageFolder: "",
+
+      // Verified public links
+      threadsUrl: "https://www.threads.com/@ujezzlam",
+      threadsLabel: "@ujezzlam",
+      youtubeUrl: "https://www.youtube.com/@jezzlam",
+      youtubeLabel: "@jezzlam",
+
+      // Optional: paste your LinkedIn URL or email later to auto-show pills
+      linkedinUrl: "",
+      contactEmail: ""
+    };
+
+    /* ==============================================================
+       ROOMS ARRAY — Set:
+       - `featured: true` for the top gold Hero card
+       - `flagship: true` for the 2-column Collector Dioramas row
+       - Leave both unset for the Classic Rooms 2x2 Bento Grid
+       ============================================================== */
+    const ROOMS = [
+      {
+        id: "07",
+        badge: "NEW",
+        tag: "ROOM 07 · ASSEMBLY · 26 ASSETS",
+        title: "Starship & Super Heavy Assembly",
+        description: "Stack a 5-piece cutaway Starship, arrange cryogenic shelf exhibits, and organize the miniature parts tray at your own pace.",
+        subtitle: "Cutaway rocket stack, shelf exhibits & spare parts tray",
+        image: "sticker-room07.png",
+        url: "https://utalam.github.io/sticker-room07/sticker-room07.html",
+        featured: true
+      },
+      {
+        id: "06",
+        tag: "ROOM 06 · KEEPSAKE · 30 ASSETS",
+        title: "Mini Japan Keepsake",
+        description: "A sprawling walnut keepsake diorama uniting Himeji Castle, Kinkaku-ji, Tokyo Tower, and a speeding Shinkansen.",
+        subtitle: "Iconic landmarks, Shinkansen & sakura life",
+        image: "sticker-room06.png",
+        url: "https://utalam.github.io/sticker-room06/sticker-room06.html",
+        flagship: true
+      },
+      {
+        id: "05",
+        tag: "ROOM 05 · COLLECTOR · 32 ASSETS",
+        title: "Private Collector’s Loft Garage",
+        description: "Our largest diorama with classic cars, a vintage scooter, and a warm brick loft lounge.",
+        subtitle: "Classic cars, scooter & brick loft lounge",
+        image: "sticker-room05.png",
+        url: "https://utalam.github.io/sticker-room05/sticker-room05.html",
+        flagship: true
+      },
+      {
+        id: "01",
+        tag: "ROOM 01 · COZY",
+        title: "Sunshine Bedroom",
+        description: "A sunlit bedroom retreat with soft oak furniture, woven rug, and glowing string lights.",
+        subtitle: "Warm wood, woven rug & fairy lights",
+        image: "sticker-room01.png",
+        url: "https://utalam.github.io/sticker-room01/sticker-room01.html"
+      },
+      {
+        id: "02",
+        tag: "ROOM 02 · CHIC",
+        title: "Bag Boutique",
+        description: "Style your own boutique with curated leather totes, classic trunks, and warm brass sconces.",
+        subtitle: "Curated handbags, trunks & brass lights",
+        image: "sticker-room02.png",
+        url: "https://utalam.github.io/sticker-room02/sticker-room02.html"
+      },
+      {
+        id: "03",
+        tag: "ROOM 03 · PLAYFUL",
+        title: "Cozy Cat Room",
+        description: "Arrange climbing bridges, window perches, and a whole crew of curious feline companions.",
+        subtitle: "Climbing walls, perch & furry friends",
+        image: "sticker-room03.png",
+        url: "https://utalam.github.io/sticker-room03/sticker-room03.html"
+      },
+      {
+        id: "04",
+        tag: "ROOM 04 · WARM",
+        title: "Kitchen",
+        description: "Build a sunny kitchen corner complete with an espresso bar, fresh bread, and pastel fridge.",
+        subtitle: "Espresso bar, fresh bread & pastel fridge",
+        image: "sticker-room04.png",
+        url: "https://utalam.github.io/sticker-room04/sticker-room04.html"
+      }
+    ];
+
+    /* ==============================================================
+       RENDERING LOGIC
+       ============================================================== */
+    const PLAY_ICON =
+      '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2.4a.8.8 0 0 1 1.2-.69l8.6 5.6a.8.8 0 0 1 0 1.38l-8.6 5.6a.8.8 0 0 1-1.2-.69V2.4Z"/></svg>';
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch];
+      });
+    }
+
+    function roomImageSrc(filename) {
+      return SITE_CONFIG.imageFolder + filename;
+    }
+
+    function renderRooms() {
+      const spotlightMount = document.getElementById("spotlightMount");
+      const flagshipLabel = document.getElementById("flagshipLabel");
+      const flagshipMount = document.getElementById("flagshipMount");
+      const classicLabel = document.getElementById("classicLabel");
+      const bentoMount = document.getElementById("bentoMount");
+      const countLabel = document.getElementById("roomCountLabel");
+
+      const featuredRoom = ROOMS.find((r) => r.featured) || ROOMS[0];
+      const flagshipRooms = ROOMS.filter((r) => (r.flagship || r.secondary) && r !== featuredRoom);
+      const flagshipSet = new Set(flagshipRooms);
+      const gridRooms = ROOMS.filter((r) => r !== featuredRoom && !flagshipSet.has(r));
+
+      // Tier 1: Primary Hero
+      spotlightMount.innerHTML = `
+        <a
+          class="spotlight-card"
+          id="spotlightCard"
+          href="${escapeHtml(featuredRoom.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Play ${escapeHtml(featuredRoom.title)}"
+        >
+          <div class="spotlight-copy">
+            ${featuredRoom.badge ? `<span class="badge-new">${escapeHtml(featuredRoom.badge)}</span>` : ""}
+            <span class="room-tag">${escapeHtml(featuredRoom.tag)}</span>
+            <h1 class="spotlight-title">${escapeHtml(featuredRoom.title)}</h1>
+            <p class="spotlight-desc">${escapeHtml(featuredRoom.description)}</p>
+            <span class="btn-amber">
+              ${PLAY_ICON}
+              <span>Play and Relax</span>
+            </span>
+          </div>
+          <div class="spotlight-visual">
+            <img
+              class="spotlight-img"
+              id="spotlightImg"
+              src="${escapeHtml(roomImageSrc(featuredRoom.image))}"
+              alt="${escapeHtml(featuredRoom.title)} 3D isometric diorama"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </a>
+      `;
+
+      // Tier 2: 2-Column Flagship Collector Dioramas
+      flagshipLabel.hidden = flagshipRooms.length === 0;
+      flagshipMount.innerHTML = flagshipRooms
+        .map((room) => `
+          <a
+            class="flagship-card"
+            href="${escapeHtml(room.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Play ${escapeHtml(room.title)}"
+          >
+            <div class="flagship-visual">
+              <img
+                class="flagship-img"
+                src="${escapeHtml(roomImageSrc(room.image))}"
+                alt="${escapeHtml(room.title)} 3D isometric diorama"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="flagship-copy">
+              <span class="room-tag">${escapeHtml(room.tag)}</span>
+              <h2 class="flagship-title">${escapeHtml(room.title)}</h2>
+              <p class="flagship-desc">${escapeHtml(room.description)}</p>
+              <span class="btn-amber btn-amber--compact">
+                ${PLAY_ICON}
+                <span>Play</span>
+              </span>
+            </div>
+          </a>
+        `)
+        .join("");
+
+      // Section label above Classic 2x2 Grid
+      classicLabel.hidden = gridRooms.length === 0;
+
+      // Tier 3: Classic 2x2 Grid
+      const isOddCount = gridRooms.length % 2 === 1;
+
+      bentoMount.innerHTML = gridRooms
+        .map((room, idx) => {
+          const isWide = isOddCount && idx === gridRooms.length - 1;
+          return `
+            <a
+              class="bento-card${isWide ? " bento-card--wide" : ""}"
+              href="${escapeHtml(room.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Play ${escapeHtml(room.title)}"
+            >
+              <div class="bento-copy">
+                <span class="room-tag">${escapeHtml(room.tag)}</span>
+                <h2 class="bento-title">${escapeHtml(room.title)}</h2>
+                <p class="bento-subtitle">${escapeHtml(room.subtitle || room.description)}</p>
+                <span class="btn-amber btn-amber--compact">
+                  ${PLAY_ICON}
+                  <span>Play</span>
+                </span>
+              </div>
+              <div class="bento-visual">
+                <img
+                  class="bento-img"
+                  src="${escapeHtml(roomImageSrc(room.image))}"
+                  alt="${escapeHtml(room.title)} 3D isometric diorama"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+
+      countLabel.textContent = `${ROOMS.length} Playable Room${ROOMS.length === 1 ? "" : "s"}`;
+    }
+
+    function renderSocialLinks() {
+      const container = document.getElementById("socialLinks");
+      const items = [];
+
+      if (SITE_CONFIG.threadsUrl) {
+        items.push(`
+          <a class="social-pill" href="${escapeHtml(SITE_CONFIG.threadsUrl)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12a7 7 0 1 0-2.05 4.95" />
+              <path d="M15.5 11.5v-1a3.5 3.5 0 0 0-6.2-2.2" />
+              <path d="M15.5 11.5a3.5 3.5 0 1 1-3.5-3.5c1.9 0 3.5 1.3 3.5 3.5v1.6a2.4 2.4 0 0 0 4.8 0V12" />
+            </svg>
+            <span>${escapeHtml(SITE_CONFIG.threadsLabel || "Threads")}</span>
+          </a>
+        `);
+      }
+
+      if (SITE_CONFIG.youtubeUrl) {
+        items.push(`
+          <a class="social-pill" href="${escapeHtml(SITE_CONFIG.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="4" />
+              <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+            </svg>
+            <span>${escapeHtml(SITE_CONFIG.youtubeLabel || "YouTube")}</span>
+          </a>
+        `);
+      }
+
+      if (SITE_CONFIG.linkedinUrl) {
+        items.push(`
+          <a class="social-pill" href="${escapeHtml(SITE_CONFIG.linkedinUrl)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <line x1="8" y1="11" x2="8" y2="16" />
+              <circle cx="8" cy="8" r="0.8" fill="currentColor" stroke="none" />
+              <path d="M12 16v-5m0 2c0-1.5 1-2 2.2-2S16 12 16 13.5V16" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        `);
+      }
+
+      if (SITE_CONFIG.contactEmail) {
+        items.push(`
+          <button class="social-pill" type="button" data-copy="${escapeHtml(SITE_CONFIG.contactEmail)}" data-default-label="Copy Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Copy Email</span>
+          </button>
+        `);
+      }
+
+      container.innerHTML = items.join("");
+
+      container.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          const labelSpan = btn.querySelector("span");
+          const defaultLabel = btn.getAttribute("data-default-label");
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          labelSpan.textContent = "Copied!";
+          window.setTimeout(() => {
+            labelSpan.textContent = defaultLabel;
+          }, 1800);
+        });
+      });
+    }
+
+    function initSpotlightTilt() {
+      const card = document.getElementById("spotlightCard");
+      const img = document.getElementById("spotlightImg");
+      if (!card || !img) return;
+
+      const canTilt =
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!canTilt) return;
+
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const xPct = (e.clientX - rect.left) / rect.width;
+        const yPct = (e.clientY - rect.top) / rect.height;
+
+        card.style.setProperty("--mx", `${(xPct * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(yPct * 100).toFixed(1)}%`);
+
+        const ry = (xPct - 0.5) * 6;
+        const rx = (0.5 - yPct) * 5;
+        img.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        img.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--mx", "76%");
+        card.style.setProperty("--my", "50%");
+        img.style.setProperty("--rx", "0deg");
+        img.style.setProperty("--ry", "0deg");
+      });
+    }
+
+    renderRooms();
+    renderSocialLinks();
+    initSpotlightTilt();
+  </script>
+
+  <script data-goatcounter="https://cozyprojects.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
