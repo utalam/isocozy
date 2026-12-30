@@ -8,7 +8,7 @@
   <title>IsoCozy — Calm Isometric Decorating Spaces</title>
   <meta
     name="description"
-    content="Decorate seven cozy 3D isometric miniature diorama rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
+    content="Decorate eight cozy 3D isometric miniature diorama rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
   />
 
   <meta name="google-site-verification" content="nV3PZ8-E_8jY90Hf4cZ7KZsAOR1TBPy-EcgTv7g8FtE" />
@@ -21,16 +21,16 @@
     property="og:description"
     content="Quiet miniature rooms to decorate at your own pace. Free, zero-login browser play."
   />
-  <meta property="og:image" content="https://utalam.github.io/isocozy/sticker-room07.png" />
+  <meta property="og:image" content="https://utalam.github.io/isocozy/sticker-room08.png" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="IsoCozy" />
   <meta
     name="twitter:description"
-    content="Seven cozy 3D isometric rooms to decorate right in your browser."
+    content="Eight cozy 3D isometric rooms to decorate right in your browser."
   />
-  <meta name="twitter:image" content="https://utalam.github.io/isocozy/sticker-room07.png" />
+  <meta name="twitter:image" content="https://utalam.github.io/isocozy/sticker-room08.png" />
 
   <!-- Tiny Inline Amber Favicon (prevents /favicon.ico 404s) -->
   <link
@@ -54,7 +54,7 @@
       "@type": "CollectionPage",
       "name": "IsoCozy",
       "url": "https://utalam.github.io/isocozy/",
-      "description": "A collection of seven browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
+      "description": "A collection of eight browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
     }
   </script>
 
@@ -506,10 +506,10 @@
       opacity: 0.9;
     }
 
-    /* --- Tier 2: 2-Column Flagship Collector Row --- */
+    /* --- Tier 2: 3-Column Flagship Collector Row --- */
     .flagship-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -518,8 +518,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      padding: 28px 30px 30px;
+      gap: 18px;
+      padding: 24px 24px 26px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
       backdrop-filter: blur(10px);
@@ -570,7 +570,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 230px;
+      height: 210px;
     }
 
     .flagship-img {
@@ -856,8 +856,12 @@
         padding: 32px;
       }
 
+      .flagship-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .flagship-card {
-        padding: 24px;
+        padding: 22px;
       }
 
       .flagship-visual {
@@ -1051,7 +1055,7 @@
   </div>
 
   <main id="top" class="container">
-    <!-- Hero + 2-Column Collector Dioramas Row + Classic 2x2 Grid -->
+    <!-- Hero + 3-Column Collector Dioramas Row + Classic 2x2 Grid -->
     <section id="rooms" class="rooms-section" aria-label="Sticker Rooms">
       <div id="spotlightMount"></div>
       <div id="flagshipLabel" class="grid-group-label" hidden>Collector Dioramas</div>
@@ -1078,7 +1082,7 @@
     <div class="container footer-inner">
       <span>© 2026 IsoCozy · Made for quiet breaks and tactile creativity</span>
       <span class="footer-meta">
-        <span id="roomCountLabel">7 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
+        <span id="roomCountLabel">8 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
       </span>
     </div>
   </footer>
@@ -1088,7 +1092,7 @@
        SITE CONFIG — Edit imageFolder or add optional links anytime
        ============================================================== */
     const SITE_CONFIG = {
-      // Leave "" if sticker-room01.png..07.png sit next to index.html.
+      // Leave "" if sticker-room01.png..08.png sit next to index.html.
       // Or set "images/" if you put all PNGs inside an images folder.
       imageFolder: "",
 
@@ -1106,20 +1110,30 @@
     /* ==============================================================
        ROOMS ARRAY — Set:
        - `featured: true` for the top gold Hero card
-       - `flagship: true` for the 2-column Collector Dioramas row
+       - `flagship: true` for the 3-column Collector Dioramas row
        - Leave both unset for the Classic Rooms 2x2 Bento Grid
        ============================================================== */
     const ROOMS = [
       {
-        id: "07",
+        id: "08",
         badge: "NEW",
+        tag: "ROOM 08 · DUAL-STYLE · 37 ASSETS",
+        title: "Rome Atelier",
+        description: "Style a grand Roman hall in two distinct moods—Classical Roman Luxury or Antique Collector’s Salon—or blend marble, velvet, and curios freely.",
+        subtitle: "Dual-style Roman hall, marble statues & antique curios",
+        image: "sticker-room08.png",
+        url: "https://utalam.github.io/sticker-room08/sticker-room08.html",
+        featured: true
+      },
+      {
+        id: "07",
         tag: "ROOM 07 · ASSEMBLY · 26 ASSETS",
         title: "Starship & Super Heavy Assembly",
         description: "Stack a 5-piece cutaway Starship, arrange cryogenic shelf exhibits, and organize the miniature parts tray at your own pace.",
         subtitle: "Cutaway rocket stack, shelf exhibits & spare parts tray",
         image: "sticker-room07.png",
         url: "https://utalam.github.io/sticker-room07/sticker-room07.html",
-        featured: true
+        flagship: true
       },
       {
         id: "06",
@@ -1247,7 +1261,7 @@
         </a>
       `;
 
-      // Tier 2: 2-Column Flagship Collector Dioramas
+      // Tier 2: 3-Column Flagship Collector Dioramas
       flagshipLabel.hidden = flagshipRooms.length === 0;
       flagshipMount.innerHTML = flagshipRooms
         .map((room) => `
