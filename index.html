@@ -8,7 +8,7 @@
   <title>IsoCozy — Calm Isometric Decorating Spaces</title>
   <meta
     name="description"
-    content="Decorate eight cozy 3D isometric miniature diorama rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
+    content="Decorate nine cozy 3D isometric miniature diorama rooms right in your browser—no logins, no downloads, no ads. Choose a room, shift the weather mood, and save a postcard."
   />
 
   <meta name="google-site-verification" content="nV3PZ8-E_8jY90Hf4cZ7KZsAOR1TBPy-EcgTv7g8FtE" />
@@ -21,16 +21,16 @@
     property="og:description"
     content="Quiet miniature rooms to decorate at your own pace. Free, zero-login browser play."
   />
-  <meta property="og:image" content="https://utalam.github.io/isocozy/sticker-room08.png" />
+  <meta property="og:image" content="https://utalam.github.io/isocozy/sticker-room09.png" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="IsoCozy" />
   <meta
     name="twitter:description"
-    content="Eight cozy 3D isometric rooms to decorate right in your browser."
+    content="Nine cozy 3D isometric rooms to decorate right in your browser."
   />
-  <meta name="twitter:image" content="https://utalam.github.io/isocozy/sticker-room08.png" />
+  <meta name="twitter:image" content="https://utalam.github.io/isocozy/sticker-room09.png" />
 
   <!-- Tiny Inline Amber Favicon (prevents /favicon.ico 404s) -->
   <link
@@ -54,7 +54,7 @@
       "@type": "CollectionPage",
       "name": "IsoCozy",
       "url": "https://utalam.github.io/isocozy/",
-      "description": "A collection of eight browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
+      "description": "A collection of nine browser-based 3D isometric sticker room decorating experiences with weather moods and postcard export."
     }
   </script>
 
@@ -506,10 +506,10 @@
       opacity: 0.9;
     }
 
-    /* --- Tier 2: 3-Column Flagship Collector Row --- */
+    /* --- Tier 2: 2x2 Flagship Collector Dioramas Grid --- */
     .flagship-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -570,7 +570,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 210px;
+      height: 220px;
     }
 
     .flagship-img {
@@ -1055,7 +1055,7 @@
   </div>
 
   <main id="top" class="container">
-    <!-- Hero + 3-Column Collector Dioramas Row + Classic 2x2 Grid -->
+    <!-- Hero + 2x2 Collector Dioramas Grid + Classic 2x2 Grid -->
     <section id="rooms" class="rooms-section" aria-label="Sticker Rooms">
       <div id="spotlightMount"></div>
       <div id="flagshipLabel" class="grid-group-label" hidden>Collector Dioramas</div>
@@ -1082,7 +1082,7 @@
     <div class="container footer-inner">
       <span>© 2026 IsoCozy · Made for quiet breaks and tactile creativity</span>
       <span class="footer-meta">
-        <span id="roomCountLabel">8 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
+        <span id="roomCountLabel">9 Playable Rooms</span> · <a href="#top">Back to top ↑</a>
       </span>
     </div>
   </footer>
@@ -1092,7 +1092,7 @@
        SITE CONFIG — Edit imageFolder or add optional links anytime
        ============================================================== */
     const SITE_CONFIG = {
-      // Leave "" if sticker-room01.png..08.png sit next to index.html.
+      // Leave "" if sticker-room01.png..09.png sit next to index.html.
       // Or set "images/" if you put all PNGs inside an images folder.
       imageFolder: "",
 
@@ -1110,20 +1110,30 @@
     /* ==============================================================
        ROOMS ARRAY — Set:
        - `featured: true` for the top gold Hero card
-       - `flagship: true` for the 3-column Collector Dioramas row
+       - `flagship: true` for the 2x2 Collector Dioramas section
        - Leave both unset for the Classic Rooms 2x2 Bento Grid
        ============================================================== */
     const ROOMS = [
       {
-        id: "08",
+        id: "09",
         badge: "NEW",
+        tag: "ROOM 09 · SERENITY · 28 STICKERS",
+        title: "Neo-Chinese Diorama",
+        description: "Arrange dark walnut joinery, Ming armchairs, a misty shan shui ink-wash scroll, gongfu tea table, and illuminated celadon cabinet curios at your own pace.",
+        subtitle: "Walnut joinery, shan shui scroll & gongfu tea table",
+        image: "sticker-room09.png",
+        url: "https://utalam.github.io/sticker-room09/sticker-room09.html",
+        featured: true
+      },
+      {
+        id: "08",
         tag: "ROOM 08 · DUAL-STYLE · 37 ASSETS",
         title: "Rome Atelier",
         description: "Style a grand Roman hall in two distinct moods—Classical Roman Luxury or Antique Collector’s Salon—or blend marble, velvet, and curios freely.",
         subtitle: "Dual-style Roman hall, marble statues & antique curios",
         image: "sticker-room08.png",
         url: "https://utalam.github.io/sticker-room08/sticker-room08.html",
-        featured: true
+        flagship: true
       },
       {
         id: "07",
@@ -1261,7 +1271,7 @@
         </a>
       `;
 
-      // Tier 2: 3-Column Flagship Collector Dioramas
+      // Tier 2: 2x2 Flagship Collector Dioramas
       flagshipLabel.hidden = flagshipRooms.length === 0;
       flagshipMount.innerHTML = flagshipRooms
         .map((room) => `
